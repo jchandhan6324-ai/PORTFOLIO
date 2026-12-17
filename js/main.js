@@ -12,6 +12,41 @@
   root.classList.add('js-ready');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let motionEnabled = !prefersReducedMotion;
+  let lenis = null;
+  const motionToggle = document.getElementById('motionToggle');
+
+  if (!motionEnabled) root.classList.add('motion-off');
+  if (motionToggle) {
+    motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+    motionToggle.textContent = `Motion: ${motionEnabled ? 'On' : 'Off'}`;
+    motionToggle.addEventListener('click', () => {
+      motionEnabled = !motionEnabled;
+      root.classList.toggle('motion-off', !motionEnabled);
+      motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+      motionToggle.textContent = `Motion: ${motionEnabled ? 'On' : 'Off'}`;
+
+      if (lenis) {
+        if (motionEnabled) lenis.start();
+        else lenis.stop();
+      }
+
+      if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+        if (motionEnabled) {
+          window.gsap.globalTimeline.play();
+          window.ScrollTrigger.enable();
+          window.ScrollTrigger.refresh();
+        } else {
+          window.gsap.globalTimeline.pause();
+          window.ScrollTrigger.disable();
+          window.gsap.set(
+            '.hero__title-line, .hero-anim, .about__bio-line, .reveal-up, .reveal-clip, .diag-card',
+            { clearProps: 'all' }
+          );
+        }
+      }
+    });
+  }
 
   /* ==================== 0. SUBTLE PAGE-LOAD CURTAIN ==================== */
   const pageCurtain = document.getElementById('pageCurtain');
@@ -118,7 +153,7 @@
       if (!targetEl) return;
 
       e.preventDefault();
-      if (!prefersReducedMotion && sectionTransition && typeof window.gsap !== 'undefined') {
+      if (motionEnabled && sectionTransition && typeof window.gsap !== 'undefined') {
         window.gsap.killTweensOf(sectionTransition);
         window.gsap
           .timeline()
@@ -126,31 +161,42 @@
           .to(sectionTransition, { yPercent: 0, opacity: 0.55, duration: 0.24, ease: 'power2.out' })
           .to(sectionTransition, { yPercent: -100, opacity: 0, duration: 0.36, ease: 'power2.in' });
       }
-      targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      if (lenis && motionEnabled) {
+        lenis.scrollTo(targetEl, { offset: -100 });
+      } else {
+        targetEl.scrollIntoView({ behavior: motionEnabled ? 'smooth' : 'auto' });
+      }
     });
   });
 
   /* ==================== 5. GSAP + SCROLLTRIGGER (WITH NATIVE FALLBACK) ==================== */
-  const hasGSAP =
-    !prefersReducedMotion &&
-    typeof window.gsap !== 'undefined' &&
-    typeof window.ScrollTrigger !== 'undefined';
+  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
   if (hasGSAP) {
     const { gsap, ScrollTrigger } = window;
     root.classList.add('gsap-active');
     gsap.registerPlugin(ScrollTrigger);
 
+    if (typeof window.Lenis !== 'undefined') {
+      lenis = new window.Lenis({ autoRaf: false });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+      if (!motionEnabled) lenis.stop();
+    }
+
     // Keep the hero entrance restrained and easy to follow.
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTl
       .from('.hero__title-line', {
         opacity: 0,
+        y: 22,
         duration: 0.6
       })
       .from(
         '.hero-anim',
         {
+          y: 14,
           opacity: 0,
           duration: 0.45,
           stagger: 0.05
@@ -174,6 +220,20 @@
           once: true
         }
       });
+    });
+
+    gsap.from('.about__bio-line', {
+      y: 20,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.16,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: '.about__bio',
+        start: 'top 82%',
+        once: true
+      }
     });
 
     // Diagonal project cards staggered entrance
@@ -209,11 +269,20 @@
         }
       });
     });
+
+    if (!motionEnabled) {
+      gsap.globalTimeline.pause();
+      ScrollTrigger.disable();
+      gsap.set(
+        '.hero__title-line, .hero-anim, .about__bio-line, .reveal-up, .reveal-clip, .diag-card',
+        { clearProps: 'all' }
+      );
+    }
   } else {
     // Native IntersectionObserver + rAF Parallax fallback
     const revealEls = document.querySelectorAll('.reveal-up, .reveal-clip');
 
-    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    if ('IntersectionObserver' in window && motionEnabled) {
       const revealObserver = new IntersectionObserver(
         (entries, observer) => {
           entries.forEach((entry) => {
@@ -235,7 +304,7 @@
     }
 
     const parallaxItems = document.querySelectorAll('[data-parallax]');
-    if (parallaxItems.length && !prefersReducedMotion) {
+    if (parallaxItems.length && motionEnabled) {
       let ticking = false;
       const applyParallax = () => {
         const viewportCenter = window.innerHeight / 2;
@@ -260,6 +329,76 @@
       );
     }
   }
+
+  /* ==================== 5A. ABOUT PILLARS ==================== */
+  const pillarButtons = document.querySelectorAll('.about__pillar[data-pillar]');
+  const pillarDescription = document.getElementById('pillar-description');
+  const pillarVisual = document.querySelector('.about__mesh-card');
+  const pillarVisualLabel = document.getElementById('pillarVisualLabel');
+  const pillarContent = {
+    build: {
+      description: 'I turn ideas into accessible, responsive web experiences with thoughtful details.',
+      visual: 'Build',
+      index: 'BUILD / 01'
+    },
+    secure: {
+      description: 'I bring a security-aware perspective to the way digital products are designed and developed.',
+      visual: 'Secure',
+      index: 'SECURE / 02'
+    },
+    connect: {
+      description: 'I connect design, technology, and people to make the web feel more useful and human.',
+      visual: 'Connect',
+      index: 'CONNECT / 03'
+    }
+  };
+
+  const selectPillar = (button) => {
+    const pillar = button.getAttribute('data-pillar');
+    const content = pillarContent[pillar];
+    if (!content || !pillarDescription || !pillarVisual || !pillarVisualLabel) return;
+
+    pillarButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle('is-active', isActive);
+      item.setAttribute('aria-selected', String(isActive));
+      item.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+    pillarDescription.setAttribute('aria-labelledby', button.id);
+
+    const updatePillarContent = () => {
+      pillarDescription.textContent = content.description;
+      pillarVisualLabel.textContent = content.visual;
+      pillarVisual.querySelector('.about__mesh-label').textContent = content.index;
+      pillarVisual.dataset.pillarVisual = pillar;
+    };
+
+    if (motionEnabled && typeof window.gsap !== 'undefined') {
+      window.gsap.to(pillarVisual, {
+        opacity: 0.55,
+        scale: 0.97,
+        duration: 0.18,
+        onComplete: () => {
+          updatePillarContent();
+          window.gsap.to(pillarVisual, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
+        }
+      });
+    } else {
+      updatePillarContent();
+    }
+  };
+
+  pillarButtons.forEach((button, index) => {
+    button.addEventListener('click', () => selectPillar(button));
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const offset = event.key === 'ArrowRight' ? 1 : -1;
+      const next = pillarButtons[(index + offset + pillarButtons.length) % pillarButtons.length];
+      next.focus();
+      selectPillar(next);
+    });
+  });
 
   /* ==================== 6. CUSTOM CURSOR & MAGNETIC CTAs (DESKTOP) ==================== */
   const cursorDot = document.getElementById('cursorDot');

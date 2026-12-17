@@ -38,6 +38,10 @@
   <!-- Skip Navigation Link -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true">
+    Motion: On
+  </button>
+
   <!-- Top Minimal Editorial Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner container">
@@ -164,77 +168,21 @@
   <main id="main-content">
     <!-- ==================== 01. HOME / HERO ==================== -->
     <section class="hero section" id="home" data-section="home" aria-labelledby="heroTitle">
-      <div class="hero__geo-bg" aria-hidden="true">
-        <span class="geo-circle geo-circle--1"></span>
-        <span class="geo-circle geo-circle--2"></span>
-        <span class="geo-slash"></span>
-      </div>
-
-      <div class="container hero__container">
-        <div class="hero__topline">
-          <p class="hero__eyebrow mono-label hero-anim">
-            <span class="hero__eyebrow-mark" aria-hidden="true"></span>
-            <span>MCA CYBERSECURITY &bull; BENGALURU, INDIA</span>
-          </p>
-          <span class="hero__location mono-label">BASED IN BENGALURU &bull; INDIA</span>
+      <figure class="hero__portrait">
+        <div class="hero__portrait-frame" data-parallax="0.08">
+          <img src="assets/images/chandan-profile.webp"
+            alt="Portrait of Chandan J, MCA Cyber Security student and developer" width="787" height="1024"
+            fetchpriority="high">
         </div>
-
-        <div class="hero__grid">
-          <div class="hero__content">
-            <h1 class="hero__title" id="heroTitle">
-              <span class="hero__title-line">CHANDAN. <span class="hero__highlight">J</span></span>
-            </h1>
-
-            <p class="hero__role hero-anim">
-              Cybersecurity student <span aria-hidden="true">&amp;</span> web developer
-            </p>
-            <p class="hero__intro hero-anim">
-              I build clean, responsive web experiences with a focus on frontend development and security-conscious software.
-            </p>
-
-            <ul class="hero__focus-list hero-anim" aria-label="Areas of focus">
-              <li>Frontend development</li>
-              <li>Cybersecurity</li>
-              <li>Creative technology</li>
-            </ul>
-
-            <div class="hero__cta-group hero-anim">
-              <a href="#projects" class="btn-primary magnetic" data-cursor="Projects">
-                <span>Explore my work</span>
-                <span class="btn-arrow" aria-hidden="true">&darr;</span>
-              </a>
-              <a href="#contact" class="btn-ghost">
-                <span>Start a conversation</span>
-                <span aria-hidden="true">&#8599;</span>
-              </a>
-            </div>
-          </div>
-
-          <figure class="hero__portrait hero-anim">
-            <div class="hero__portrait-frame">
-              <img src="assets/images/chandan-profile.webp"
-                alt="Portrait of Chandan J, MCA Cybersecurity student in Bengaluru" width="787" height="1024"
-                fetchpriority="high">
-              <span class="hero__portrait-shade" aria-hidden="true"></span>
-              <span class="hero__portrait-index mono-label">PROFILE / 01</span>
-            </div>
-            <figcaption class="hero__portrait-caption">
-              <span class="hero__portrait-caption-name">CHANDAN J</span>
-              <span class="mono-label">CHANAKYA UNIVERSITY &bull; BENGALURU</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="hero__bottom hero-anim">
-          <div class="hero__meta-strip mono-label">
-            <span>WEB DEVELOPMENT</span>
-            <span class="hero__meta-separator" aria-hidden="true"></span>
-            <span>CYBERSECURITY</span>
-            <span class="hero__meta-separator" aria-hidden="true"></span>
-            <span>FRONTEND DEVELOPMENT</span>
-            <a href="#about" class="hero__scroll-cue">Scroll to explore <span aria-hidden="true">&darr;</span></a>
-          </div>
-        </div>
+      </figure>
+      <div class="hero__content">
+        <p class="hero__eyebrow mono-label hero-anim">MCA CYBER SECURITY &bull; DEVELOPER</p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__title-line">Chandan <span class="hero__highlight">J</span></span>
+        </h1>
+        <p class="hero__role hero-anim">Cyber Security MCA Student &amp; Developer</p>
+        <p class="hero__intro hero-anim">Building thoughtful web experiences with a security-first mindset.</p>
+        <a href="#about" class="hero__scroll-cue mono-label hero-anim">Discover more <span aria-hidden="true">&darr;</span></a>
       </div>
     </section>
 
@@ -261,13 +209,9 @@
     </div>
 
     <!-- ==================== 02. ABOUT (PROFILE + EDITORIAL CARDS) ==================== -->
-    <section class="about section" id="about" data-section="about">
-      <!-- Giant Subtle Crimson Monogram Watermark & Minimal Geometric Accents -->
-      <div class="about__bg-ring" aria-hidden="true" data-parallax="0.06">CJ&deg;</div>
-      <div class="about__geo-line" aria-hidden="true"></div>
-
+    <section class="about section" id="about" data-section="about" aria-labelledby="aboutTitle">
       <div class="container">
-        <div class="section-header reveal-up">
+        <div class="section-header about__header">
           <div class="zigzag-row">
             <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
               <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
@@ -275,66 +219,42 @@
             </svg>
             <span class="section-index mono-label">02 / ABOUT ME</span>
           </div>
-          <h2 class="section-title">
-            Driven by <span class="text-accent">code,</span> design &amp; security.
+          <h2 class="section-title" id="aboutTitle">
+            A curious mind, building with <span class="text-accent">purpose.</span>
           </h2>
         </div>
 
-        <div class="about__editorial-layout">
-          <!-- Left Column: Editorial Bio & Career Focus Cards -->
-          <div class="about__cards-col">
-            <article class="editorial-card reveal-up">
-              <div class="zigzag-row">
-                <svg class="zigzag-svg" width="38" height="7" viewBox="0 0 46 8" fill="none" aria-hidden="true">
-                  <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
-                    stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
-                </svg>
-                <span class="mono-label">PROFILE</span>
-              </div>
-              <h3 class="editorial-card__title">
-                MCA Cybersecurity student with a <span class="text-accent">BCA background</span>
-              </h3>
-              <p class="editorial-card__body">
-                I&rsquo;m Chandan J, based in Bengaluru, Karnataka. After completing my Bachelor of Computer
-                Applications (BCA) at SEA College of Science, Commerce and Arts, I am currently pursuing my
-                Master of Computer Applications (MCA) in Cybersecurity at Chanakya University.
-              </p>
-              <p class="editorial-card__body">
-                Alongside my academic focus on cybersecurity, I enjoy building responsive front-end interfaces
-                and exploring how thoughtful web development, security awareness, and creative technology come
-                together on the modern web.
-              </p>
-              <div class="card-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </article>
+        <div class="about__stats" aria-label="At a glance">
+          <div class="about__stat"><strong>MCA</strong><span>Cyber Security</span></div>
+          <div class="about__stat"><strong>4</strong><span>Projects</span></div>
+          <div class="about__stat"><strong>BCA</strong><span>Graduate</span></div>
+        </div>
 
-            <article class="editorial-card editorial-card--compact reveal-up" data-delay="120">
-              <div class="zigzag-row">
-                <svg class="zigzag-svg" width="38" height="7" viewBox="0 0 46 8" fill="none" aria-hidden="true">
-                  <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
-                    stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
-                </svg>
-                <span class="mono-label">CAREER INTERESTS</span>
-              </div>
+        <div class="about__bio" aria-label="About Chandan">
+          <p class="about__bio-line">I&rsquo;m Chandan J, a Bengaluru-based MCA Cyber Security student with a BCA background.</p>
+          <p class="about__bio-line">I build responsive interfaces and explore how web development, security, and creative technology can work together.</p>
+        </div>
 
-              <ul class="interest-pills">
-                <li>Web Development</li>
-                <li>Cybersecurity</li>
-                <li>Frontend Development</li>
-                <li>Creative Technology</li>
-              </ul>
-
-              <div class="about__actions">
-                <a href="#projects" class="btn-primary magnetic" data-cursor="Projects">
-                  <span>View My Projects</span>
-                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-                <a href="#education" class="link-underline">Academic Background &rarr;</a>
-              </div>
-            </article>
+        <div class="about__interactive">
+          <div class="about__pillar-content">
+            <p class="mono-label about__kicker">WHAT I BRING</p>
+            <div class="about__pillars" role="tablist" aria-label="Areas of focus">
+              <button class="about__pillar is-active" id="pillar-build" type="button" role="tab"
+                aria-selected="true" aria-controls="pillar-description" tabindex="0" data-pillar="build">Build</button>
+              <button class="about__pillar" id="pillar-secure" type="button" role="tab"
+                aria-selected="false" aria-controls="pillar-description" tabindex="-1" data-pillar="secure">Secure</button>
+              <button class="about__pillar" id="pillar-connect" type="button" role="tab"
+                aria-selected="false" aria-controls="pillar-description" tabindex="-1" data-pillar="connect">Connect</button>
+            </div>
+            <p class="about__pillar-description" id="pillar-description" role="tabpanel"
+              aria-labelledby="pillar-build">I turn ideas into accessible, responsive web experiences with thoughtful details.</p>
+            <a href="#projects" class="about__projects-link">Explore my projects <span aria-hidden="true">&rarr;</span></a>
           </div>
-
+          <div class="about__mesh-card" data-pillar-visual="build" aria-hidden="true">
+            <span class="about__mesh-orb"></span>
+            <span class="about__mesh-label mono-label">BUILD / 01</span>
+            <span class="about__mesh-word" id="pillarVisualLabel">Build</span>
+          </div>
         </div>
       </div>
     </section>
@@ -918,6 +838,7 @@
   <div class="section-transition" id="sectionTransition" aria-hidden="true"></div>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 
