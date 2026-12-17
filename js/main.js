@@ -40,7 +40,7 @@
           window.gsap.globalTimeline.pause();
           window.ScrollTrigger.disable();
           window.gsap.set(
-            '.hero__title-line, .hero-anim, .about__bio-line, .reveal-up, .reveal-clip, .diag-card',
+            '.hero-editorial__name-word, .hero-editorial__portrait, .hero-anim, .about__reveal, .reveal-up, .reveal-clip, .diag-card',
             { clearProps: 'all' }
           );
         }
@@ -62,8 +62,7 @@
     }
   }
 
-  /* ==================== 1. HEADER & SCROLL PROGRESS ==================== */
-  const header = document.getElementById('siteHeader');
+  /* ==================== 1. PAGE SCROLL PROGRESS ==================== */
   const progressBar = document.getElementById('scrollProgressBar');
 
   const updateScrollUI = () => {
@@ -74,42 +73,30 @@
     if (progressBar) {
       progressBar.style.width = `${progress}%`;
     }
-    if (header) {
-      header.classList.toggle('is-scrolled', scrollTop > 24);
-    }
   };
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
-  /* ==================== 2. NAVIGATION OVERLAY & RIGHT DOCK ==================== */
-  const menuToggle = document.getElementById('menuToggle');
+  /* ==================== 2. NAVIGATION OVERLAY & SIDE DOCK ==================== */
   const dockMenuBtn = document.getElementById('dockMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   const setDrawerState = (isOpen) => {
     if (!mobileDrawer) return;
-    [menuToggle, dockMenuBtn].forEach((btn) => {
-      if (btn) btn.setAttribute('aria-expanded', String(isOpen));
-    });
+    if (dockMenuBtn) dockMenuBtn.setAttribute('aria-expanded', String(isOpen));
     mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
     mobileDrawer.classList.toggle('is-open', isOpen);
     document.body.classList.toggle('drawer-open', isOpen);
-
-    if (menuToggle) {
-      const label = menuToggle.querySelector('.menu-toggle__label');
-      if (label) label.textContent = isOpen ? 'CLOSE' : 'MENU';
-    }
   };
 
-  [menuToggle, dockMenuBtn].forEach((btn) => {
-    if (!btn || !mobileDrawer) return;
-    btn.addEventListener('click', () => {
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
+  if (dockMenuBtn && mobileDrawer) {
+    dockMenuBtn.addEventListener('click', () => {
+      const expanded = dockMenuBtn.getAttribute('aria-expanded') === 'true';
       setDrawerState(!expanded);
     });
-  });
+  }
 
   if (mobileDrawer) {
     mobileLinks.forEach((link) => {
@@ -119,18 +106,14 @@
 
   /* ==================== 3. SCROLL SPY (ACTIVE NAV & DOCK) ==================== */
   const sections = document.querySelectorAll('section[data-section]');
-  const navLinks = document.querySelectorAll('.nav-link[data-nav]');
   const dockLinks = document.querySelectorAll('.side-dock__btn[data-dock]');
 
-  if (sections.length && (navLinks.length || dockLinks.length) && 'IntersectionObserver' in window) {
+  if (sections.length && dockLinks.length && 'IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute('data-section');
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
-          });
           dockLinks.forEach((link) => {
             link.classList.toggle('is-active', link.getAttribute('data-dock') === id);
           });
@@ -188,21 +171,36 @@
     // Keep the hero entrance restrained and easy to follow.
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTl
-      .from('.hero__title-line', {
+      .from('.hero-editorial__topline .hero-anim', {
         opacity: 0,
-        y: 22,
-        duration: 0.6
+        y: -10,
+        duration: 0.45,
+        stagger: 0.08
       })
-      .from(
-        '.hero-anim',
-        {
-          y: 14,
-          opacity: 0,
-          duration: 0.45,
-          stagger: 0.05
-        },
-        '-=0.25'
-      );
+      .from('.hero-editorial__portrait', {
+        opacity: 0,
+        y: 24,
+        scale: 0.98,
+        duration: 0.9
+      }, 0)
+      .from('.hero-editorial__name-word', {
+        opacity: 0,
+        yPercent: 105,
+        duration: 0.75,
+        stagger: 0.08
+      }, 0.25)
+      .from('.hero-editorial__side-meta .hero-anim, .hero-editorial__portrait-caption', {
+        y: 10,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.06
+      }, 0.38)
+      .from('.hero-editorial__footer .hero-anim', {
+        y: 14,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.06
+      }, 0.55);
 
     // Scroll-triggered reveals for standard blocks
     gsap.utils.toArray('.reveal-up').forEach((el) => {
@@ -222,18 +220,20 @@
       });
     });
 
-    gsap.from('.about__bio-line', {
-      y: 20,
-      opacity: 0,
-      duration: 0.75,
-      stagger: 0.16,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: '.about__bio',
-        start: 'top 82%',
-        once: true
-      }
+    gsap.utils.toArray('.about__reveal').forEach((el) => {
+      const delaySec = Number(el.getAttribute('data-delay') || 0) / 1000;
+      gsap.from(el, {
+        y: 22,
+        autoAlpha: 0,
+        duration: 0.72,
+        delay: Math.min(delaySec, 0.3),
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none reverse'
+        }
+      });
     });
 
     // Diagonal project cards staggered entrance
@@ -274,13 +274,14 @@
       gsap.globalTimeline.pause();
       ScrollTrigger.disable();
       gsap.set(
-        '.hero__title-line, .hero-anim, .about__bio-line, .reveal-up, .reveal-clip, .diag-card',
+        '.hero-editorial__name-word, .hero-editorial__portrait, .hero-anim, .about__reveal, .reveal-up, .reveal-clip, .diag-card',
         { clearProps: 'all' }
       );
     }
   } else {
     // Native IntersectionObserver + rAF Parallax fallback
     const revealEls = document.querySelectorAll('.reveal-up, .reveal-clip');
+    const aboutRevealEls = document.querySelectorAll('.about__reveal');
 
     if ('IntersectionObserver' in window && motionEnabled) {
       const revealObserver = new IntersectionObserver(
@@ -299,8 +300,19 @@
       );
 
       revealEls.forEach((el) => revealObserver.observe(el));
+
+      const aboutRevealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-revealed', entry.isIntersecting);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      aboutRevealEls.forEach((el) => aboutRevealObserver.observe(el));
     } else {
       revealEls.forEach((el) => el.classList.add('is-revealed'));
+      aboutRevealEls.forEach((el) => el.classList.add('is-revealed'));
     }
 
     const parallaxItems = document.querySelectorAll('[data-parallax]');
@@ -329,76 +341,6 @@
       );
     }
   }
-
-  /* ==================== 5A. ABOUT PILLARS ==================== */
-  const pillarButtons = document.querySelectorAll('.about__pillar[data-pillar]');
-  const pillarDescription = document.getElementById('pillar-description');
-  const pillarVisual = document.querySelector('.about__mesh-card');
-  const pillarVisualLabel = document.getElementById('pillarVisualLabel');
-  const pillarContent = {
-    build: {
-      description: 'I turn ideas into accessible, responsive web experiences with thoughtful details.',
-      visual: 'Build',
-      index: 'BUILD / 01'
-    },
-    secure: {
-      description: 'I bring a security-aware perspective to the way digital products are designed and developed.',
-      visual: 'Secure',
-      index: 'SECURE / 02'
-    },
-    connect: {
-      description: 'I connect design, technology, and people to make the web feel more useful and human.',
-      visual: 'Connect',
-      index: 'CONNECT / 03'
-    }
-  };
-
-  const selectPillar = (button) => {
-    const pillar = button.getAttribute('data-pillar');
-    const content = pillarContent[pillar];
-    if (!content || !pillarDescription || !pillarVisual || !pillarVisualLabel) return;
-
-    pillarButtons.forEach((item) => {
-      const isActive = item === button;
-      item.classList.toggle('is-active', isActive);
-      item.setAttribute('aria-selected', String(isActive));
-      item.setAttribute('tabindex', isActive ? '0' : '-1');
-    });
-    pillarDescription.setAttribute('aria-labelledby', button.id);
-
-    const updatePillarContent = () => {
-      pillarDescription.textContent = content.description;
-      pillarVisualLabel.textContent = content.visual;
-      pillarVisual.querySelector('.about__mesh-label').textContent = content.index;
-      pillarVisual.dataset.pillarVisual = pillar;
-    };
-
-    if (motionEnabled && typeof window.gsap !== 'undefined') {
-      window.gsap.to(pillarVisual, {
-        opacity: 0.55,
-        scale: 0.97,
-        duration: 0.18,
-        onComplete: () => {
-          updatePillarContent();
-          window.gsap.to(pillarVisual, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
-        }
-      });
-    } else {
-      updatePillarContent();
-    }
-  };
-
-  pillarButtons.forEach((button, index) => {
-    button.addEventListener('click', () => selectPillar(button));
-    button.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      event.preventDefault();
-      const offset = event.key === 'ArrowRight' ? 1 : -1;
-      const next = pillarButtons[(index + offset + pillarButtons.length) % pillarButtons.length];
-      next.focus();
-      selectPillar(next);
-    });
-  });
 
   /* ==================== 6. CUSTOM CURSOR & MAGNETIC CTAs (DESKTOP) ==================== */
   const cursorDot = document.getElementById('cursorDot');

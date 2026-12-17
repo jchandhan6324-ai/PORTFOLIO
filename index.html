@@ -8,11 +8,11 @@
     content="Chandan J — MCA Cybersecurity student at Chanakya University, Bengaluru with a BCA background. Interested in Web Development, Cybersecurity, Frontend Development, and Creative Technology.">
   <title>Chandan J — MCA Cybersecurity &amp; Web Developer Portfolio</title>
 
-  <!-- Google Fonts: Geometric Headings + Readable Sans + Technical Mono -->
+  <!-- Google Fonts: Space Grotesk with editorial display and mono accents -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
@@ -42,44 +42,7 @@
     Motion: On
   </button>
 
-  <!-- Top Minimal Editorial Navigation -->
-  <header class="site-header" id="siteHeader">
-    <div class="header-inner container">
-      <a href="#home" class="brand" aria-label="Chandan J Home">
-        <span class="brand__badge" aria-hidden="true">CJ</span>
-        <span class="brand__text">CHANDAN<span class="brand__accent">. J</span></span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link is-active" data-nav="home"><span class="nav-idx">01</span>Home</a></li>
-          <li><a href="#about" class="nav-link" data-nav="about"><span class="nav-idx">02</span>About</a></li>
-          <li><a href="#education" class="nav-link" data-nav="education"><span class="nav-idx">03</span>Education</a>
-          </li>
-          <li><a href="#skills" class="nav-link" data-nav="skills"><span class="nav-idx">04</span>Skills</a></li>
-          <li><a href="#projects" class="nav-link" data-nav="projects"><span class="nav-idx">05</span>Projects</a></li>
-          <li><a href="#contact" class="nav-link" data-nav="contact"><span class="nav-idx">06</span>Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="#contact" class="btn-pill magnetic" data-cursor="Email">
-          <span>Let&rsquo;s Talk</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer"
-          aria-label="Toggle navigation menu">
-          <span class="menu-toggle__label">MENU</span>
-          <span class="menu-toggle__lines" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Signature Right-Edge Vertical Quick Dock (Desktop) -->
+  <!-- Signature Right-Edge Navigation Dock -->
   <aside class="side-dock" aria-label="Quick section navigation">
     <button class="side-dock__btn side-dock__btn--accent" id="dockMenuBtn" type="button" aria-expanded="false"
       aria-controls="mobileDrawer" aria-label="Open full navigation overlay">
@@ -168,20 +131,60 @@
   <main id="main-content">
     <!-- ==================== 01. HOME / HERO ==================== -->
     <section class="hero section" id="home" data-section="home" aria-labelledby="heroTitle">
-      <figure class="hero__portrait">
-        <div class="hero__portrait-frame" data-parallax="0.08">
-          <img src="assets/images/me.png"
-            alt="Portrait of Chandan J, MCA Cyber Security student and developer" width="1365" height="768"
-            fetchpriority="high">
+      <div class="hero-editorial">
+        <div class="hero-editorial__topline">
+          <p class="hero-editorial__topline-item mono-label hero-anim">
+            WEB DEVELOPER <span aria-hidden="true">&bull;</span> CYBERSECURITY
+          </p>
+          <p class="hero-editorial__topline-item mono-label hero-anim">BASED IN INDIA</p>
         </div>
-      </figure>
-      <div class="hero__content">
-        <h1 class="hero__title" id="heroTitle">
-          <span class="hero__title-line">Chandan <span class="hero__highlight">J</span></span>
-        </h1>
-        <p class="hero__role hero-anim">Cyber Security MCA Student &amp; Developer</p>
-        <p class="hero__intro hero-anim">Building thoughtful web experiences with a security-first mindset.</p>
-        <a href="#about" class="hero__scroll-cue mono-label hero-anim">Discover more <span aria-hidden="true">&darr;</span></a>
+
+        <div class="hero-editorial__stage">
+          <aside class="hero-editorial__side-meta" aria-label="Professional focus">
+            <p class="hero-editorial__section-index mono-label hero-anim">01 / PRESENCE</p>
+            <span class="hero-editorial__side-plus hero-anim" aria-hidden="true">+</span>
+            <ul class="hero-editorial__focus-list mono-label hero-anim">
+              <li>WEB DEVELOPMENT</li>
+              <li>CYBERSECURITY</li>
+              <li>HUMAN-CENTERED DESIGN</li>
+            </ul>
+          </aside>
+
+          <figure class="hero-editorial__portrait">
+            <img class="hero-editorial__portrait-image" src="assets/images/me.png"
+              alt="Portrait of Chandan J, Advanced Web Developer and MCA Cybersecurity student"
+              width="1365" height="768" fetchpriority="high" data-parallax="0.025">
+            <span class="hero-editorial__portrait-grain" aria-hidden="true"></span>
+          </figure>
+
+          <p class="hero-editorial__portrait-caption mono-label hero-anim">
+            A HUMAN PERSPECTIVE ON TECHNOLOGY
+          </p>
+          <h1 class="hero-editorial__name" id="heroTitle">
+            <span class="hero-editorial__name-mask"><span class="hero-editorial__name-word">Chandan</span></span>
+            <span class="hero-editorial__name-mask"><em class="hero-editorial__name-word">J</em></span>
+          </h1>
+        </div>
+
+        <div class="hero-editorial__footer">
+          <p class="hero-editorial__role mono-label hero-anim">
+            ADVANCED WEB DEVELOPER <span aria-hidden="true">&bull;</span> MCA CYBERSECURITY STUDENT
+          </p>
+          <p class="hero-editorial__intro hero-anim">
+            I build modern web experiences and explore the intersection of technology, development and cybersecurity.
+          </p>
+          <div class="hero-editorial__actions hero-anim">
+            <a href="#projects" class="btn-primary magnetic" data-cursor="Projects">
+              <span>Explore My Work</span><span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+            <a href="#contact" class="btn-ghost magnetic" data-cursor="Contact">
+              <span>Let&rsquo;s Connect</span><span class="btn-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+          <a href="#about" class="hero-editorial__scroll mono-label hero-anim">
+            SCROLL TO EXPLORE <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -207,53 +210,89 @@
       </div>
     </div>
 
-    <!-- ==================== 02. ABOUT (PROFILE + EDITORIAL CARDS) ==================== -->
+    <!-- ==================== 02. ABOUT (EDITORIAL PROFILE) ==================== -->
     <section class="about section" id="about" data-section="about" aria-labelledby="aboutTitle">
-      <div class="container">
-        <div class="section-header about__header">
-          <div class="zigzag-row">
-            <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
-              <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
-                stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
-            </svg>
-            <span class="section-index mono-label">02 / ABOUT ME</span>
-          </div>
-          <h2 class="section-title" id="aboutTitle">
-            A curious mind, building with <span class="text-accent">purpose.</span>
+      <div class="container about-editorial">
+        <div class="about-editorial__topline about__reveal">
+          <span class="mono-label">02 / PROFESSIONAL PROFILE</span>
+          <span class="mono-label">MCA CYBERSECURITY / BENGALURU, INDIA</span>
+        </div>
+
+        <div class="about-editorial__intro">
+          <h2 class="about-editorial__title about__reveal" id="aboutTitle">
+            Working where <span>craft</span><br>meets security.
           </h2>
+          <div class="about-editorial__summary about__reveal" data-delay="100">
+            <p>
+              I&rsquo;m Chandan J, an MCA Cybersecurity student and BCA graduate building a multidisciplinary practice
+              across web development and defensive security.
+            </p>
+            <p>
+              I&rsquo;m interested in how thoughtful interfaces, reliable back-end systems, and secure engineering can
+              come together in one cohesive product.
+            </p>
+          </div>
         </div>
 
-        <div class="about__stats" aria-label="At a glance">
-          <div class="about__stat"><strong>MCA</strong><span>Cyber Security</span></div>
-          <div class="about__stat"><strong>4</strong><span>Projects</span></div>
-          <div class="about__stat"><strong>BCA</strong><span>Graduate</span></div>
-        </div>
+        <div class="about-editorial__body">
+          <aside class="about-editorial__approach about__reveal" data-delay="80">
+            <p class="about-editorial__eyebrow mono-label">01 / PERSPECTIVE</p>
+            <p class="about-editorial__statement">
+              Build with intent.<br><em>Protect what matters.</em>
+            </p>
+            <p class="about-editorial__goal">
+              My goal is to create polished web products where accessibility, performance, and security are considered
+              from the start.
+            </p>
+            <dl class="about-editorial__facts">
+              <div><dt>EDUCATION</dt><dd>MCA Cybersecurity</dd></div>
+              <div><dt>FOUNDATION</dt><dd>BCA Graduate</dd></div>
+            </dl>
+          </aside>
 
-        <div class="about__bio" aria-label="About Chandan">
-          <p class="about__bio-line">I&rsquo;m Chandan J, a Bengaluru-based MCA Cyber Security student with a BCA background.</p>
-          <p class="about__bio-line">I build responsive interfaces and explore how web development, security, and creative technology can work together.</p>
-        </div>
-
-        <div class="about__interactive">
-          <div class="about__pillar-content">
-            <p class="mono-label about__kicker">WHAT I BRING</p>
-            <div class="about__pillars" role="tablist" aria-label="Areas of focus">
-              <button class="about__pillar is-active" id="pillar-build" type="button" role="tab"
-                aria-selected="true" aria-controls="pillar-description" tabindex="0" data-pillar="build">Build</button>
-              <button class="about__pillar" id="pillar-secure" type="button" role="tab"
-                aria-selected="false" aria-controls="pillar-description" tabindex="-1" data-pillar="secure">Secure</button>
-              <button class="about__pillar" id="pillar-connect" type="button" role="tab"
-                aria-selected="false" aria-controls="pillar-description" tabindex="-1" data-pillar="connect">Connect</button>
+          <div class="about-editorial__focus">
+            <div class="about-editorial__focus-heading about__reveal">
+              <span class="mono-label">02 / AREAS OF FOCUS</span>
+              <span class="mono-label">01 &mdash; 05</span>
             </div>
-            <p class="about__pillar-description" id="pillar-description" role="tabpanel"
-              aria-labelledby="pillar-build">I turn ideas into accessible, responsive web experiences with thoughtful details.</p>
-            <a href="#projects" class="about__projects-link">Explore my projects <span aria-hidden="true">&rarr;</span></a>
+            <ol class="about-editorial__focus-list">
+              <li class="about-editorial__focus-item about__reveal">
+                <span class="about-editorial__focus-index mono-label">01</span>
+                <h3>Advanced Web Development</h3>
+                <p>Responsive, resilient experiences shaped with care for usability and performance.</p>
+                <span class="about-editorial__focus-arrow" aria-hidden="true">&nearr;</span>
+              </li>
+              <li class="about-editorial__focus-item about__reveal" data-delay="60">
+                <span class="about-editorial__focus-index mono-label">02</span>
+                <h3>Frontend Development</h3>
+                <p>Accessible interfaces, clear visual hierarchy, and purposeful interaction.</p>
+                <span class="about-editorial__focus-arrow" aria-hidden="true">&nearr;</span>
+              </li>
+              <li class="about-editorial__focus-item about__reveal" data-delay="120">
+                <span class="about-editorial__focus-index mono-label">03</span>
+                <h3>Backend Development</h3>
+                <p>APIs, application logic, and the data flows that support dependable products.</p>
+                <span class="about-editorial__focus-arrow" aria-hidden="true">&nearr;</span>
+              </li>
+              <li class="about-editorial__focus-item about__reveal" data-delay="180">
+                <span class="about-editorial__focus-index mono-label">04</span>
+                <h3>Cybersecurity</h3>
+                <p>A defensive, security-first perspective developed through postgraduate study.</p>
+                <span class="about-editorial__focus-arrow" aria-hidden="true">&nearr;</span>
+              </li>
+              <li class="about-editorial__focus-item about__reveal" data-delay="240">
+                <span class="about-editorial__focus-index mono-label">05</span>
+                <h3>Secure Web Applications</h3>
+                <p>Safer defaults, careful validation, and privacy-aware development practices.</p>
+                <span class="about-editorial__focus-arrow" aria-hidden="true">&nearr;</span>
+              </li>
+            </ol>
           </div>
-          <div class="about__mesh-card" data-pillar-visual="build" aria-hidden="true">
-            <span class="about__mesh-orb"></span>
-            <span class="about__mesh-label mono-label">BUILD / 01</span>
-            <span class="about__mesh-word" id="pillarVisualLabel">Build</span>
-          </div>
+        </div>
+
+        <div class="about-editorial__footer about__reveal" data-delay="80">
+          <span class="mono-label">CHANDAN J / DEVELOPMENT &amp; SECURITY</span>
+          <a href="#projects">Explore my work <span aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
     </section>
