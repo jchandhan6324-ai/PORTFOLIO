@@ -29,6 +29,7 @@ function doPost(e) {
   const errors = [];
   let logged = false;
   let emailSent = false;
+  const submittedAt = new Date();
 
   try {
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
@@ -36,18 +37,24 @@ function doPost(e) {
       throw new Error('No active spreadsheet is available to receive the submission.');
     }
     const sheet = spreadsheet.getActiveSheet();
-    sheet.appendRow([new Date(), name, email, role, message]);
+    sheet.appendRow([submittedAt, name, email, role, message]);
     logged = true;
   } catch (error) {
     console.error('Unable to log contact submission:', error);
-    errors.push('Sheet logging failed: ' + error.message);
+    errors.push('Sheet logging failed: ' + (error && error.message ? error.message : error));
   }
 
   try {
+    const submittedAtText = Utilities.formatDate(
+      submittedAt,
+      Session.getScriptTimeZone(),
+      'yyyy-MM-dd HH:mm:ss z'
+    );
     const body = [
       'Name: ' + name,
       'Email: ' + email,
       'Role: ' + role,
+      'Submitted: ' + submittedAtText,
       '',
       'Message:',
       message
@@ -61,18 +68,28 @@ function doPost(e) {
     emailSent = true;
   } catch (error) {
     console.error('Unable to send contact email:', error);
-    errors.push('Email sending failed: ' + error.message);
+    errors.push('Email sending failed: ' + (error && error.message ? error.message : error));
   }
 
   return jsonResponse({
     ok: errors.length === 0,
     logged: logged,
     emailSent: emailSent,
-    message: errors.length ? errors.join(' ') : 'Submission logged and notification email sent.'
+    message: errors.length
+      ? errors.join(' ')
+      : 'Submission logged and MailApp accepted the notification email request.'
   });
 }
 
 function jsonResponse(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function authorizeContactServices() {
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  if (!spreadsheet) {
+    throw new Error('Open this script from the Google Sheet before authorizing it.');
+  }
+  MailApp.getRemainingDailyQuota();
 }

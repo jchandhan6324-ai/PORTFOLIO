@@ -845,8 +845,6 @@
   window.setInterval(updateISTClock, 30000);
 
   /* ==================== 10. HONEST EMAIL DRAFT DISPATCH & VALIDATION ==================== */
-  const GOOGLE_APPS_SCRIPT_URL =
-    'https://script.google.com/macros/s/AKfycbxsrp7hETats4QwmYCyW7QvYaq9OjD1bv8GP1ka4qNd2hmDo-12xxj3sKmLXm4Ka7dC/exec';
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   const copyDraftBtn = document.getElementById('copyDraftBtn');
@@ -889,14 +887,22 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        const response = await fetch(contactForm.action, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-          body: new URLSearchParams({ name, email, Role: role, Message: message })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, role, message })
         });
 
-        formFeedback.textContent = 'Your submission has been sent. Thank you for reaching out.';
+        const result = await response.json();
+        if (!response.ok || !result || result.ok !== true ||
+            result.logged !== true || result.emailSent !== true) {
+          formFeedback.textContent =
+            result && result.message ? result.message : 'Your submission could not be completed.';
+          formFeedback.classList.add('is-error');
+          return;
+        }
+
+        formFeedback.textContent = result.message || 'Your message was sent successfully.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
