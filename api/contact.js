@@ -44,7 +44,20 @@ module.exports = async function handler(request, response) {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
       body: new URLSearchParams({ name, email, role, message })
     });
-    const upstreamResult = await upstreamResponse.json();
+    const upstreamBody = await upstreamResponse.text();
+    let upstreamResult;
+    try {
+      upstreamResult = JSON.parse(upstreamBody);
+    } catch (error) {
+      console.error('Apps Script returned a non-JSON response:', error);
+      return respond(response, 502, {
+        ok: false,
+        logged: false,
+        emailSent: false,
+        message: 'The Google Apps Script deployment did not return a valid response. Redeploy the Apps Script web app and try again.'
+      });
+    }
+
     const logged = upstreamResult && upstreamResult.logged === true;
     const emailSent = upstreamResult && upstreamResult.emailSent === true;
 

@@ -1,4 +1,9 @@
 const CONTACT_EMAIL_TO = 'jchandhan6324@gmail.com';
+const CONTACT_SPREADSHEET_ID_PROPERTY = 'CONTACT_SPREADSHEET_ID';
+
+function doGet() {
+  return jsonResponse({ ok: true, message: 'Contact service is ready.' });
+}
 
 function doPost(e) {
   let parameters = e && e.parameter ? e.parameter : {};
@@ -32,7 +37,7 @@ function doPost(e) {
   const submittedAt = new Date();
 
   try {
-    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    const spreadsheet = getContactSpreadsheet();
     if (!spreadsheet) {
       throw new Error('No active spreadsheet is available to receive the submission.');
     }
@@ -91,5 +96,18 @@ function authorizeContactServices() {
   if (!spreadsheet) {
     throw new Error('Open this script from the Google Sheet before authorizing it.');
   }
+  PropertiesService.getScriptProperties().setProperty(
+    CONTACT_SPREADSHEET_ID_PROPERTY,
+    spreadsheet.getId()
+  );
   MailApp.getRemainingDailyQuota();
+}
+
+function getContactSpreadsheet() {
+  const spreadsheetId = PropertiesService.getScriptProperties()
+    .getProperty(CONTACT_SPREADSHEET_ID_PROPERTY);
+  if (spreadsheetId) {
+    return SpreadsheetApp.openById(spreadsheetId);
+  }
+  return SpreadsheetApp.getActiveSpreadsheet();
 }
