@@ -887,14 +887,24 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        await fetch(contactForm.action, {
+        const response = await fetch(contactForm.action, {
           method: 'POST',
-          mode: 'no-cors',
-          body: new URLSearchParams({ name, email, Role: role, Message: message })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, Role: role, Message: message })
         });
 
-        formFeedback.textContent =
-          'Your request was sent. This page cannot verify whether it was logged or emailed.';
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error('The contact service returned an invalid response.');
+        }
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.message || 'The contact service could not process your message.');
+        }
+
+        formFeedback.textContent = result.message || 'Your message was sent successfully.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
