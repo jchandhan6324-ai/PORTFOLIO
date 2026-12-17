@@ -892,7 +892,8 @@
         await fetch(GOOGLE_APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          body: new URLSearchParams({ name, email, role, message })
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: new URLSearchParams({ name, email, Role: role, Message: message })
         });
 
         formFeedback.textContent = 'Your submission has been sent. Thank you for reaching out.';

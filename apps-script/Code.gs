@@ -9,7 +9,7 @@ function doPost(e) {
 
     const name = String(parameters.name || '').trim();
     const email = String(parameters.email || '').trim();
-    const role = String(parameters.role || parameters.Role || '').trim();
+    const role = String(parameters.role || parameters.Role || parameters.scope || '').trim();
     const message = String(parameters.message || parameters.Message || '').trim();
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
