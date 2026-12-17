@@ -900,8 +900,11 @@
           throw new Error('The contact service returned an invalid response.');
         }
 
-        if (!response.ok || !result.ok) {
-          throw new Error(result.message || 'The contact service could not process your message.');
+        if (!response.ok || !result || result.ok !== true) {
+          formFeedback.textContent =
+            result && result.message ? result.message : 'The contact service could not process your message.';
+          formFeedback.classList.add('is-error');
+          return;
         }
 
         formFeedback.textContent = result.message || 'Your message was sent successfully.';

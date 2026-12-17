@@ -54,7 +54,7 @@ module.exports = async function handler(request, response) {
       console.error('Apps Script rejected the contact submission:', upstreamResult);
       return respond(response, 502, {
         ok: false,
-        message: 'Your message could not be logged or emailed. Please try again.'
+        message: 'We could not complete saving and emailing your message. Please try again.'
       });
     }
 
