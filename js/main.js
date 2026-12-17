@@ -846,7 +846,7 @@
 
   /* ==================== 10. HONEST EMAIL DRAFT DISPATCH & VALIDATION ==================== */
   const GOOGLE_APPS_SCRIPT_URL =
-    'https://script.google.com/macros/s/AKfycbyPKURTCGKJmpsVpP-qL-Z5fssgNGa5gt1f5PwgxkTCMUrvPTGfqLH-QAfqQNwUp3cM/exec';
+    'https://script.google.com/macros/s/AKfycbxsrp7hETats4QwmYCyW7QvYaq9OjD1bv8GP1ka4qNd2hmDo-12xxj3sKmLXm4Ka7dC/exec';
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   const copyDraftBtn = document.getElementById('copyDraftBtn');
