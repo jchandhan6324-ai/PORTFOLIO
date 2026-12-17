@@ -908,7 +908,7 @@
           return;
         }
 
-        formFeedback.textContent = 'Response sent.';
+        formFeedback.textContent = 'Successfully sent.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
