@@ -1,5 +1,4 @@
 const CONTACT_SPREADSHEET_ID = 'REPLACE_WITH_SPREADSHEET_ID';
-const CONTACT_SHEET_NAME = 'Contact Submissions';
 const CONTACT_EMAIL_TO = 'jchandhan6324@gmail.com';
 
 function doPost(e) {
@@ -19,8 +18,7 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       const spreadsheet = SpreadsheetApp.openById(CONTACT_SPREADSHEET_ID);
-      const sheet = spreadsheet.getSheetByName(CONTACT_SHEET_NAME) ||
-        spreadsheet.insertSheet(CONTACT_SHEET_NAME);
+      const sheet = spreadsheet.getActiveSheet();
 
       if (sheet.getLastRow() === 0) {
         sheet.appendRow(['Timestamp', 'Name', 'Email', 'Role', 'Message']);

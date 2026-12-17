@@ -23,6 +23,10 @@ You can also open `index.html` directly in a modern browser.
 
 ```text
 .
+├── api/
+│   └── contact.js
+├── apps-script/
+│   └── Code.gs
 ├── index.html
 ├── css/
 │   └── styles.css
@@ -36,6 +40,8 @@ Project repository and live demo links are not included until they are available
 
 ## Contact form deployment
 
-The form posts directly to the Google Apps Script URL configured in `js/main.js`. Keep that URL in sync with the form's `action` in `index.html`. The browser uses a URL-encoded `no-cors` request to avoid a preflight; this means the browser cannot read the Apps Script JSON response or confirm server-side delivery.
+The form submits JSON to `/api/contact`, which forwards it to the Google Apps Script web app and returns a readable JSON response. The Vercel function provides the browser-facing CORS headers and handles `OPTIONS`; Apps Script `ContentService` cannot set custom CORS response headers itself.
 
-To configure the Apps Script backend, copy `apps-script/Code.gs` into your Apps Script project, replace `CONTACT_SPREADSHEET_ID`, and deploy it as a web app that executes as you and is accessible to the intended users. Authorize access to Sheets and MailApp.
+To configure the Apps Script backend, copy `apps-script/Code.gs` into your Apps Script project, replace `CONTACT_SPREADSHEET_ID`, and deploy it as a web app that executes as you and is accessible to the intended users. Authorize access to Sheets and MailApp. Keep the web app URL in `api/contact.js` up to date if you redeploy Apps Script.
+
+Deploy this repository to Vercel to run `/api/contact`; Live Server does not run serverless functions.
