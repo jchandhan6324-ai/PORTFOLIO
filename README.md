@@ -42,7 +42,7 @@ Project repository and live demo links are not included until they are available
 
 The form submits to the same-origin Vercel function at `/api/contact`, which forwards it to the Google Apps Script web app and returns readable JSON status. The page reports success only when the script confirms sheet logging and MailApp accepts the email notification request.
 
-The Apps Script URL is configured in `api/contact.js`. Copy `apps-script/Code.gs` into a script bound to the existing spreadsheet. In the Apps Script editor, run `authorizeContactServices` while the intended spreadsheet is open; this authorizes Sheets and MailApp and records that spreadsheet's ID for web-app submissions. Then deploy a new web-app version that executes as you and is accessible to the intended users. Update the URL in `api/contact.js` if you create a new deployment.
+The Apps Script URL is configured in `api/contact.js`. Copy `apps-script/Code.gs` into a script bound to the existing spreadsheet and copy the settings from `apps-script/appsscript.json` into the Apps Script project's manifest. While the intended spreadsheet is open, run `authorizeContactServices` in the Apps Script editor and approve the requested Sheets and email permissions; this records that spreadsheet's ID for web-app submissions. Deploy a new web-app version that executes as you and is accessible to the intended users. Update the URL in `api/contact.js` if you create a new deployment.
 
 Deploy this repository to Vercel to run `/api/contact`; Live Server does not run Vercel functions.
 
