@@ -902,7 +902,7 @@
           return;
         }
 
-        formFeedback.textContent = result.message || 'Your message was sent successfully.';
+        formFeedback.textContent = 'Response sent.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
