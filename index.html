@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Chandan J — MCA Cybersecurity student at Chanakya University, Bengaluru with a BCA background. Interested in Web Development, Cybersecurity, Frontend Development, and Creative Technology.">
+  <title>Chandan J — MCA Cybersecurity &amp; Web Developer Portfolio</title>
+
+  <!-- Google Fonts: Geometric Headings + Readable Sans + Technical Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Subtle Page-Loading Reveal Curtain -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <span class="page-curtain__mark mono-label">CHANDAN J &mdash; PORTFOLIO</span>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Custom Subtle Cursor (Desktop Pointer Devices Only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ring__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Skip Navigation Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Minimal Editorial Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner container">
+      <a href="#home" class="brand" aria-label="Chandan J Home">
+        <span class="brand__badge" aria-hidden="true">CJ</span>
+        <span class="brand__text">CHANDAN<span class="brand__accent">.J</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active" data-nav="home"><span class="nav-idx">01</span>Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav="about"><span class="nav-idx">02</span>About</a></li>
+          <li><a href="#education" class="nav-link" data-nav="education"><span class="nav-idx">03</span>Education</a>
+          </li>
+          <li><a href="#skills" class="nav-link" data-nav="skills"><span class="nav-idx">04</span>Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-nav="projects"><span class="nav-idx">05</span>Projects</a></li>
+          <li><a href="#contact" class="nav-link" data-nav="contact"><span class="nav-idx">06</span>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-pill magnetic" data-cursor="Email">
+          <span>Let&rsquo;s Talk</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu">
+          <span class="menu-toggle__label">MENU</span>
+          <span class="menu-toggle__lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Signature Right-Edge Vertical Quick Dock (Desktop) -->
+  <aside class="side-dock" aria-label="Quick section navigation">
+    <button class="side-dock__btn side-dock__btn--accent" id="dockMenuBtn" type="button" aria-expanded="false"
+      aria-controls="mobileDrawer" aria-label="Open full navigation overlay">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M2 4H16M2 9H12M2 14H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">Menu</span>
+    </button>
+    <a href="#home" class="side-dock__btn is-active" data-dock="home" aria-label="Jump to Home">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2.5 7.5L8 2.5L13.5 7.5V13.5H9.8V9.5H6.2V13.5H2.5V7.5Z" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">01 Home</span>
+    </a>
+    <a href="#about" class="side-dock__btn" data-dock="about" aria-label="Jump to About">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" stroke-width="1.4" />
+        <path d="M3 13.5C3.7 11 5.6 9.8 8 9.8C10.4 9.8 12.3 11 13 13.5" stroke="currentColor" stroke-width="1.4"
+          stroke-linecap="square" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">02 About</span>
+    </a>
+    <a href="#education" class="side-dock__btn" data-dock="education" aria-label="Jump to Education">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M1.5 6.2L8 3L14.5 6.2L8 9.4L1.5 6.2Z" stroke="currentColor" stroke-width="1.4" />
+        <path d="M4 7.7V11.5C4 12.4 5.8 13.2 8 13.2C10.2 13.2 12 12.4 12 11.5V7.7" stroke="currentColor"
+          stroke-width="1.4" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">03 Education</span>
+    </a>
+    <a href="#skills" class="side-dock__btn" data-dock="skills" aria-label="Jump to Skills">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.4" />
+        <rect x="9" y="2.5" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.4" />
+        <rect x="2.5" y="9" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="11.25" cy="11.25" r="2.25" fill="currentColor" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">04 Skills</span>
+    </a>
+    <a href="#projects" class="side-dock__btn" data-dock="projects" aria-label="Jump to Projects">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2.5 13L6.5 3M6.5 13L10.5 3M10.5 13L13.5 5.5" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="square" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">05 Projects</span>
+    </a>
+    <a href="#contact" class="side-dock__btn" data-dock="contact" aria-label="Jump to Contact">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="2" y="3.5" width="12" height="9" stroke="currentColor" stroke-width="1.4" />
+        <path d="M2.5 4L8 8.8L13.5 4" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+      <span class="side-dock__tooltip mono-label">06 Contact</span>
+    </a>
+  </aside>
+
+  <!-- Fullscreen Diagonal-Transition Navigation Overlay -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-slash-bg" aria-hidden="true"></div>
+    <div class="mobile-drawer__inner container">
+      <div class="mobile-drawer__meta">
+        <span class="mono-label">00 / NAVIGATION INDEX</span>
+        <span class="mono-label" id="drawerClock">IST</span>
+      </div>
+      <nav aria-label="Overlay Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link"><span>01</span>Home</a></li>
+          <li><a href="#about" class="mobile-nav-link"><span>02</span>About</a></li>
+          <li><a href="#education" class="mobile-nav-link"><span>03</span>Education</a></li>
+          <li><a href="#skills" class="mobile-nav-link"><span>04</span>Skills</a></li>
+          <li><a href="#projects" class="mobile-nav-link"><span>05</span>Projects</a></li>
+          <li><a href="#contact" class="mobile-nav-link"><span>06</span>Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a href="mailto:jchandhan6324@gmail.com" class="mobile-drawer__email">jchandhan6324@gmail.com</a>
+        <div class="mobile-drawer__socials">
+          <a href="https://github.com/jchandhan6324-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/chandan-j-undefined-05848a3a4/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:jchandhan6324@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ==================== 01. HOME / HERO ==================== -->
+    <section class="hero section" id="home" data-section="home" aria-labelledby="heroTitle">
+      <div class="hero__geo-bg" aria-hidden="true">
+        <span class="geo-circle geo-circle--1"></span>
+        <span class="geo-circle geo-circle--2"></span>
+        <span class="geo-slash"></span>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <p class="hero__eyebrow mono-label hero-anim">
+              <span class="hero__eyebrow-mark" aria-hidden="true"></span>
+              <span>MCA CYBERSECURITY &bull; BENGALURU, INDIA</span>
+            </p>
+
+            <h1 class="hero__title" id="heroTitle">
+              <span class="hero__title-line">Chandan <span class="hero__highlight">J.</span></span>
+            </h1>
+
+            <p class="hero__role hero-anim">
+              Cybersecurity student <span aria-hidden="true">&amp;</span> web developer
+            </p>
+            <p class="hero__intro hero-anim">
+              I build clean, responsive web experiences with a focus on frontend development and security-conscious software.
+            </p>
+
+            <ul class="hero__focus-list hero-anim" aria-label="Areas of focus">
+              <li>Frontend development</li>
+              <li>Cybersecurity</li>
+              <li>Creative technology</li>
+            </ul>
+
+            <div class="hero__cta-group hero-anim">
+              <a href="#projects" class="btn-primary magnetic" data-cursor="Projects">
+                <span>Explore My Projects</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#about" class="btn-ghost">
+                <span>About Me</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero__portrait hero-anim">
+            <div class="hero__portrait-frame">
+              <img src="assets/images/chandan-profile.webp"
+                alt="Portrait of Chandan J, MCA Cybersecurity student in Bengaluru" width="787" height="1024"
+                fetchpriority="high">
+              <span class="hero__portrait-shade" aria-hidden="true"></span>
+              <span class="hero__portrait-index mono-label">PROFILE / 01</span>
+            </div>
+            <figcaption class="hero__portrait-caption">
+              <span class="hero__portrait-caption-name">CHANDAN J</span>
+              <span class="mono-label">CHANAKYA UNIVERSITY &bull; BENGALURU</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero__bottom hero-anim">
+          <div class="hero__meta-strip mono-label">
+            <span>WEB DEVELOPMENT</span>
+            <span class="hero__meta-separator" aria-hidden="true"></span>
+            <span>CYBERSECURITY</span>
+            <span class="hero__meta-separator" aria-hidden="true"></span>
+            <span>FRONTEND DEVELOPMENT</span>
+            <a href="#about" class="hero__scroll-cue">Scroll to explore <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>WEB DEVELOPMENT</span><span class="marquee-sep">&bull;</span>
+          <span>CYBERSECURITY</span><span class="marquee-sep">&bull;</span>
+          <span>FRONTEND DEVELOPMENT</span><span class="marquee-sep">&bull;</span>
+          <span>CREATIVE TECHNOLOGY</span><span class="marquee-sep">&bull;</span>
+          <span>MCA CYBERSECURITY</span><span class="marquee-sep">&bull;</span>
+          <span>BENGALURU, INDIA</span><span class="marquee-sep">&bull;</span>
+        </div>
+        <div class="marquee-content">
+          <span>WEB DEVELOPMENT</span><span class="marquee-sep">&bull;</span>
+          <span>CYBERSECURITY</span><span class="marquee-sep">&bull;</span>
+          <span>FRONTEND DEVELOPMENT</span><span class="marquee-sep">&bull;</span>
+          <span>CREATIVE TECHNOLOGY</span><span class="marquee-sep">&bull;</span>
+          <span>MCA CYBERSECURITY</span><span class="marquee-sep">&bull;</span>
+          <span>BENGALURU, INDIA</span><span class="marquee-sep">&bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 02. ABOUT (PROFILE + EDITORIAL CARDS) ==================== -->
+    <section class="about section" id="about" data-section="about">
+      <!-- Giant Subtle Crimson Monogram Watermark & Minimal Geometric Accents -->
+      <div class="about__bg-ring" aria-hidden="true" data-parallax="0.06">CJ&deg;</div>
+      <div class="about__geo-line" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="zigzag-row">
+            <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+              <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+            </svg>
+            <span class="section-index mono-label">02 / ABOUT ME</span>
+          </div>
+          <h2 class="section-title">
+            Driven by <span class="text-accent">code,</span> design &amp; security.
+          </h2>
+        </div>
+
+        <div class="about__editorial-layout">
+          <!-- Left Column: Editorial Bio & Career Focus Cards -->
+          <div class="about__cards-col">
+            <article class="editorial-card reveal-up">
+              <div class="zigzag-row">
+                <svg class="zigzag-svg" width="38" height="7" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+                  <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+                </svg>
+                <span class="mono-label">PROFILE</span>
+              </div>
+              <h3 class="editorial-card__title">
+                MCA Cybersecurity student with a <span class="text-accent">BCA background</span>
+              </h3>
+              <p class="editorial-card__body">
+                I&rsquo;m Chandan J, based in Bengaluru, Karnataka. After completing my Bachelor of Computer
+                Applications (BCA) at SEA College of Science, Commerce and Arts, I am currently pursuing my
+                Master of Computer Applications (MCA) in Cybersecurity at Chanakya University.
+              </p>
+              <p class="editorial-card__body">
+                Alongside my academic focus on cybersecurity, I enjoy building responsive front-end interfaces
+                and exploring how thoughtful web development, security awareness, and creative technology come
+                together on the modern web.
+              </p>
+              <div class="card-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+
+            <article class="editorial-card editorial-card--compact reveal-up" data-delay="120">
+              <div class="zigzag-row">
+                <svg class="zigzag-svg" width="38" height="7" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+                  <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+                </svg>
+                <span class="mono-label">CAREER INTERESTS</span>
+              </div>
+
+              <ul class="interest-pills">
+                <li>Web Development</li>
+                <li>Cybersecurity</li>
+                <li>Frontend Development</li>
+                <li>Creative Technology</li>
+              </ul>
+
+              <div class="about__actions">
+                <a href="#projects" class="btn-primary magnetic" data-cursor="Projects">
+                  <span>View My Projects</span>
+                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="#education" class="link-underline">Academic Background &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. EDUCATION ==================== -->
+    <section class="education section" id="education" data-section="education">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <div class="zigzag-row">
+              <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+                <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+              </svg>
+              <span class="section-index mono-label">03 / EDUCATION</span>
+            </div>
+            <h2 class="section-title">
+              Academic <span class="text-accent">journey</span> &amp; foundations.
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Postgraduate specialization in cybersecurity built upon a three-year undergraduate computer applications
+            degree.
+          </p>
+        </div>
+
+        <ol class="ledger-list">
+          <!-- Visually Prominent Current Degree -->
+          <li class="ledger-item ledger-item--current reveal-up">
+            <div class="ledger-item__year mono-label">
+              <span class="current-badge">CURRENT</span>
+            </div>
+            <div class="ledger-item__main">
+              <h3 class="ledger-item__title">MCA &ndash; Cybersecurity</h3>
+              <p class="ledger-item__org">Chanakya University, Bengaluru</p>
+              <p class="ledger-item__desc">
+                Currently pursuing Master of Computer Applications with specialization in Cybersecurity,
+                exploring secure software practices, network security concepts, and modern web technologies.
+              </p>
+            </div>
+            <div class="ledger-item__tag">
+              <span class="tag-pill tag-pill--accent">POSTGRADUATE</span>
+            </div>
+          </li>
+
+          <li class="ledger-item reveal-up" data-delay="100">
+            <div class="ledger-item__year mono-label">2023 &mdash; 2026</div>
+            <div class="ledger-item__main">
+              <h3 class="ledger-item__title">Bachelor of Computer Applications (BCA)</h3>
+              <p class="ledger-item__org">SEA College of Science, Commerce and Arts, Bengaluru</p>
+              <p class="ledger-item__desc">
+                Completed undergraduate studies in computer applications, building a foundation in programming,
+                database concepts, and web development fundamentals.
+              </p>
+            </div>
+            <div class="ledger-item__tag">
+              <span class="tag-pill">UNDERGRADUATE</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 04. SKILLS ==================== -->
+    <section class="skills section" id="skills" data-section="skills">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <div class="zigzag-row">
+              <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+                <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+              </svg>
+              <span class="section-index mono-label">04 / SKILLS &amp; INTERESTS</span>
+            </div>
+            <h2 class="section-title">
+              Core <span class="text-accent">focus</span> areas.
+            </h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter skills by area">
+            <button class="filter-btn is-active" type="button" data-skill-filter="all" role="tab"
+              aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-skill-filter="frontend" role="tab"
+              aria-selected="false">Frontend &amp; Web</button>
+            <button class="filter-btn" type="button" data-skill-filter="security" role="tab"
+              aria-selected="false">Cybersecurity</button>
+            <button class="filter-btn" type="button" data-skill-filter="creative" role="tab"
+              aria-selected="false">Creative Tech</button>
+          </div>
+        </div>
+
+        <div class="skills__grid" id="skillsGrid">
+          <article class="skill-card reveal-up" data-skill-cat="frontend" data-tilt>
+            <span class="skill-card__bg-num" aria-hidden="true">01</span>
+            <div class="skill-card__head">
+              <span class="mono-label">FOCUS 01</span>
+              <h3 class="skill-card__title">Web Development</h3>
+            </div>
+            <p class="skill-card__desc">
+              Structuring clean multi-page and interactive web applications with attention to usability and clarity.
+            </p>
+            <ul class="skill-tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Responsive Layouts</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="skill-meter__label">
+                <span class="mono-label">STATUS</span>
+                <span class="mono-label">ACTIVE FOCUS</span>
+              </div>
+              <div class="skill-meter__track"><span style="--level: 100%"></span></div>
+            </div>
+          </article>
+
+          <article class="skill-card reveal-up" data-delay="80" data-skill-cat="frontend creative" data-tilt>
+            <span class="skill-card__bg-num" aria-hidden="true">02</span>
+            <div class="skill-card__head">
+              <span class="mono-label">FOCUS 02</span>
+              <h3 class="skill-card__title">Frontend Development</h3>
+            </div>
+            <p class="skill-card__desc">
+              Crafting modern interfaces, typographic hierarchy, accessible navigation, and smooth UI states.
+            </p>
+            <ul class="skill-tags">
+              <li>Semantic Markup</li>
+              <li>CSS Grid &amp; Flexbox</li>
+              <li>UI Components</li>
+              <li>Cross-Device Testing</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="skill-meter__label">
+                <span class="mono-label">STATUS</span>
+                <span class="mono-label">ACTIVE FOCUS</span>
+              </div>
+              <div class="skill-meter__track"><span style="--level: 100%"></span></div>
+            </div>
+          </article>
+
+          <article class="skill-card reveal-up" data-delay="140" data-skill-cat="security" data-tilt>
+            <span class="skill-card__bg-num" aria-hidden="true">03</span>
+            <div class="skill-card__head">
+              <span class="mono-label">FOCUS 03</span>
+              <h3 class="skill-card__title">Cybersecurity</h3>
+            </div>
+            <p class="skill-card__desc">
+              Postgraduate specialization exploring secure system design, data integrity, and defensive thinking.
+            </p>
+            <ul class="skill-tags">
+              <li>MCA Cybersecurity</li>
+              <li>Web Security Awareness</li>
+              <li>Secure Workflows</li>
+              <li>Input Validation</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="skill-meter__label">
+                <span class="mono-label">STATUS</span>
+                <span class="mono-label">PRIMARY MAJOR</span>
+              </div>
+              <div class="skill-meter__track"><span style="--level: 100%"></span></div>
+            </div>
+          </article>
+
+          <article class="skill-card reveal-up" data-delay="200" data-skill-cat="creative" data-tilt>
+            <span class="skill-card__bg-num" aria-hidden="true">04</span>
+            <div class="skill-card__head">
+              <span class="mono-label">FOCUS 04</span>
+              <h3 class="skill-card__title">Creative Technology</h3>
+            </div>
+            <p class="skill-card__desc">
+              Experimenting with expressive layouts, CSS motion, SVG graphics, and interactive visual storytelling.
+            </p>
+            <ul class="skill-tags">
+              <li>CSS Animations</li>
+              <li>SVG Graphics</li>
+              <li>Interactive UI</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="skill-meter__label">
+                <span class="mono-label">STATUS</span>
+                <span class="mono-label">EXPLORING</span>
+              </div>
+              <div class="skill-meter__track"><span style="--level: 100%"></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. PROJECTS (DIAGONAL SLASH SHOWCASE) ==================== -->
+    <section class="projects section" id="projects" data-section="projects">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <div class="zigzag-row">
+              <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+                <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+              </svg>
+              <span class="section-index mono-label">05 / SELECTED PROJECTS</span>
+            </div>
+            <h2 class="section-title">
+              Featured <span class="text-accent">project</span> works.
+            </h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" type="button" data-project-filter="all" role="tab"
+              aria-selected="true">All (04)</button>
+            <button class="filter-btn" type="button" data-project-filter="systems" role="tab"
+              aria-selected="false">Systems</button>
+            <button class="filter-btn" type="button" data-project-filter="security" role="tab"
+              aria-selected="false">Security</button>
+            <button class="filter-btn" type="button" data-project-filter="web" role="tab"
+              aria-selected="false">Websites</button>
+          </div>
+        </div>
+
+        <!-- Staggered Diagonal Parallelogram Project Cards -->
+        <div class="diagonal-stage">
+          <!-- Project 01: Hospital Management System -->
+          <article class="diag-card reveal-up" data-project-cat="systems web" data-project-id="hospital">
+            <div class="diag-card__surface">
+              <div class="diag-card__bg" aria-hidden="true">
+                <div class="ui-mockup mockup-hospital" data-preview-source="hospital">
+                  <div class="mockup-chrome"><span></span><span></span><span></span></div>
+                  <div class="mockup-hosp-body">
+                    <div class="mockup-hosp-side">
+                      <span class="mockup-cross">+</span>
+                      <span class="mockup-bar"></span>
+                      <span class="mockup-bar short"></span>
+                      <span class="mockup-bar"></span>
+                    </div>
+                    <div class="mockup-hosp-main">
+                      <div class="mockup-kpis"><span></span><span></span><span></span></div>
+                      <div class="mockup-rows"><span></span><span></span><span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="diag-card__inner">
+                <div class="diag-card__top">
+                  <span class="diag-card__dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="diag-card__tags mono-label">#Healthcare #Management #WebSystem</span>
+                </div>
+                <div class="diag-card__bottom">
+                  <span class="diag-card__num mono-label">01 / SYSTEM</span>
+                  <h3 class="diag-card__title">Hospital Management System</h3>
+                  <p class="diag-card__desc">
+                    Web-based healthcare system concept designed to organize patient records, appointments, and clinical administration workflows.
+                  </p>
+                  <div class="diag-card__actions">
+                    <button class="diag-action-btn" type="button" data-open-modal="hospital" data-cursor="Details">
+                      View Details &#8599;
+                    </button>
+                    <span class="diag-action-badge mono-label">Repo &amp; Demo: Coming soon</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: SecureVoting – Online Voting System -->
+          <article class="diag-card diag-card--low reveal-up" data-delay="90" data-project-cat="security systems"
+            data-project-id="securevoting">
+            <div class="diag-card__surface">
+              <div class="diag-card__bg" aria-hidden="true">
+                <div class="ui-mockup mockup-voting" data-preview-source="securevoting">
+                  <div class="mockup-chrome"><span></span><span></span><span></span></div>
+                  <div class="mockup-vote-body">
+                    <div class="mockup-shield-row">
+                      <span class="mockup-shield"></span>
+                      <span class="mockup-bar"></span>
+                    </div>
+                    <div class="mockup-ballot">
+                      <div class="mockup-option is-selected"><span class="mockup-radio"></span><span class="mockup-line"></span></div>
+                      <div class="mockup-option"><span class="mockup-radio"></span><span class="mockup-line"></span></div>
+                      <div class="mockup-option"><span class="mockup-radio"></span><span class="mockup-line"></span></div>
+                    </div>
+                    <div class="mockup-vote-btn"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="diag-card__inner">
+                <div class="diag-card__top">
+                  <span class="diag-card__dots" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                  <span class="diag-card__tags mono-label">#Cybersecurity #Voting #Integrity</span>
+                </div>
+                <div class="diag-card__bottom">
+                  <span class="diag-card__num mono-label">02 / SECURITY</span>
+                  <h3 class="diag-card__title">SecureVoting &ndash; Online Voting System</h3>
+                  <p class="diag-card__desc">
+                    Online voting platform focused on secure voter verification, ballot integrity, and structured election workflows.
+                  </p>
+                  <div class="diag-card__actions">
+                    <button class="diag-action-btn" type="button" data-open-modal="securevoting" data-cursor="Details">
+                      View Details &#8599;
+                    </button>
+                    <span class="diag-action-badge mono-label">Repo &amp; Demo: Coming soon</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: Restaurant Website -->
+          <article class="diag-card reveal-up" data-delay="180" data-project-cat="web" data-project-id="restaurant">
+            <div class="diag-card__surface">
+              <div class="diag-card__bg" aria-hidden="true">
+                <div class="ui-mockup mockup-restaurant" data-preview-source="restaurant">
+                  <div class="mockup-chrome"><span></span><span></span><span></span></div>
+                  <div class="mockup-rest-body">
+                    <div class="mockup-rest-hero">
+                      <span class="mockup-plate"></span>
+                      <div class="mockup-rest-copy"><span class="mockup-bar"></span><span class="mockup-bar short"></span></div>
+                    </div>
+                    <div class="mockup-menu-grid">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="diag-card__inner">
+                <div class="diag-card__top">
+                  <span class="diag-card__dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="diag-card__tags mono-label">#Frontend #UI #ResponsiveWeb</span>
+                </div>
+                <div class="diag-card__bottom">
+                  <span class="diag-card__num mono-label">03 / WEBSITE</span>
+                  <h3 class="diag-card__title">Restaurant Website</h3>
+                  <p class="diag-card__desc">
+                    Responsive front-end restaurant showcase presenting menus, dining atmosphere, and visitor contact information.
+                  </p>
+                  <div class="diag-card__actions">
+                    <button class="diag-action-btn" type="button" data-open-modal="restaurant" data-cursor="Details">
+                      View Details &#8599;
+                    </button>
+                    <span class="diag-action-badge mono-label">Repo &amp; Demo: Coming soon</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04: College Website -->
+          <article class="diag-card diag-card--low reveal-up" data-delay="260" data-project-cat="web"
+            data-project-id="college">
+            <div class="diag-card__surface">
+              <div class="diag-card__bg" aria-hidden="true">
+                <div class="ui-mockup mockup-college" data-preview-source="college">
+                  <div class="mockup-chrome"><span></span><span></span><span></span></div>
+                  <div class="mockup-col-body">
+                    <div class="mockup-col-nav"><span></span><span></span><span></span></div>
+                    <div class="mockup-col-banner"></div>
+                    <div class="mockup-col-cards"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="diag-card__inner">
+                <div class="diag-card__top">
+                  <span class="diag-card__dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="diag-card__tags mono-label">#Education #WebDesign #Frontend</span>
+                </div>
+                <div class="diag-card__bottom">
+                  <span class="diag-card__num mono-label">04 / WEBSITE</span>
+                  <h3 class="diag-card__title">College Website</h3>
+                  <p class="diag-card__desc">
+                    Informational academic website structured for campus departments, course listings, and student navigation.
+                  </p>
+                  <div class="diag-card__actions">
+                    <button class="diag-action-btn" type="button" data-open-modal="college" data-cursor="Details">
+                      View Details &#8599;
+                    </button>
+                    <span class="diag-action-badge mono-label">Repo &amp; Demo: Coming soon</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects__hint mono-label reveal-up">
+          ILLUSTRATIVE UI PREVIEWS SHOWN &bull; SELECT ANY PROJECT TO VIEW DETAILS, FEATURES &amp; STATUS
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 06. CONTACT ==================== -->
+    <section class="contact section" id="contact" data-section="contact">
+      <div class="container">
+        <div class="contact__headline-wrap reveal-up">
+          <div class="zigzag-row">
+            <svg class="zigzag-svg" width="46" height="8" viewBox="0 0 46 8" fill="none" aria-hidden="true">
+              <path d="M1 6.5L5.5 1.5L10 6.5L14.5 1.5L19 6.5L23.5 1.5L28 6.5L32.5 1.5L37 6.5L41.5 1.5L45 5.5"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+            </svg>
+            <span class="section-index mono-label">06 / CONTACT</span>
+          </div>
+          <h2 class="contact__mega-title">
+            Let&rsquo;s connect &amp; build <span class="text-accent">together.</span>
+          </h2>
+        </div>
+
+        <div class="contact__grid">
+          <!-- Direct Info & Verified Socials -->
+          <div class="contact__info reveal-up">
+            <p class="contact__lead">
+              Interested in collaborating on web development, frontend projects, or cybersecurity
+              opportunities? Reach out directly by email or connect on GitHub and LinkedIn.
+            </p>
+
+            <div class="contact__block">
+              <span class="mono-label">DIRECT EMAIL</span>
+              <div class="copy-row">
+                <a href="mailto:jchandhan6324@gmail.com" class="contact__email">jchandhan6324@gmail.com</a>
+                <button class="btn-copy" id="copyEmailBtn" type="button" data-copy="jchandhan6324@gmail.com">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="contact__block">
+              <span class="mono-label">LOCATION &amp; TIMEZONE</span>
+              <p class="contact__detail">Bengaluru, Karnataka, India &mdash; <span id="localTime">IST (UTC+05:30)</span>
+              </p>
+            </div>
+
+            <div class="contact__block">
+              <span class="mono-label">SOCIAL PROFILES</span>
+              <ul class="social-links">
+                <li>
+                  <a href="https://github.com/jchandhan6324-ai" target="_blank" rel="noopener noreferrer"
+                    class="link-underline">
+                    GitHub &#8599;
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/chandan-j-undefined-05848a3a4/" target="_blank"
+                    rel="noopener noreferrer" class="link-underline">
+                    LinkedIn &#8599;
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:jchandhan6324@gmail.com" class="link-underline">
+                    Email &#8599;
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Working Inquiry & Email Dispatch Form -->
+          <form class="contact__form reveal-up" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName" class="mono-label">01 / YOUR NAME *</label>
+              <input type="text" id="senderName" name="name" placeholder="Enter your name" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail" class="mono-label">02 / EMAIL ADDRESS *</label>
+              <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required
+                autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <span class="mono-label">03 / TOPIC</span>
+              <div class="scope-pills" role="group" aria-label="Select inquiry topic">
+                <label class="scope-pill">
+                  <input type="radio" name="scope" value="Web Development" checked>
+                  <span>Web Development</span>
+                </label>
+                <label class="scope-pill">
+                  <input type="radio" name="scope" value="Frontend Development">
+                  <span>Frontend</span>
+                </label>
+                <label class="scope-pill">
+                  <input type="radio" name="scope" value="Cybersecurity">
+                  <span>Cybersecurity</span>
+                </label>
+                <label class="scope-pill">
+                  <input type="radio" name="scope" value="Internship / Opportunity">
+                  <span>Internship / Role</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage" class="mono-label">04 / MESSAGE *</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Write your message here..."
+                required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn-primary magnetic" data-cursor="Send">
+                <span>Send Email</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <button type="button" class="btn-copy" id="copyDraftBtn" hidden>
+                Copy Formatted Message
+              </button>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__wordmark" aria-hidden="true">CHANDAN J</div>
+        <a href="#home" class="btn-top magnetic" data-cursor="Top">
+          <span>Back to Top</span>
+          <span aria-hidden="true">&uarr;</span>
+        </a>
+      </div>
+      <div class="footer__bottom">
+        <span class="mono-label">&copy; 2026 CHANDAN J &mdash; BENGALURU, KARNATAKA, INDIA</span>
+        <span class="mono-label">MCA CYBERSECURITY &bull; BCA GRADUATE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    aria-hidden="true">
+    <div class="case-modal__backdrop" data-close-modal></div>
+    <div class="case-modal__dialog">
+      <button class="case-modal__close" type="button" data-close-modal aria-label="Close project details">
+        <span class="mono-label">CLOSE</span> &times;
+      </button>
+      <div class="case-modal__content">
+        <span class="mono-label" id="modalMeta">01 / PROJECT</span>
+        <h3 class="case-modal__title" id="modalTitle">Project Title</h3>
+        <p class="case-modal__summary" id="modalSummary"></p>
+
+        <!-- Illustrative Preview Stage -->
+        <div class="case-modal__preview-wrap">
+          <div class="case-modal__preview-stage" id="modalPreview" aria-hidden="true"></div>
+          <span class="case-modal__preview-note mono-label">ILLUSTRATIVE UI PREVIEW &mdash; NOT AN ACTUAL SCREENSHOT</span>
+        </div>
+
+        <div class="case-modal__details">
+          <div>
+            <span class="mono-label">PROBLEM ADDRESSED</span>
+            <p id="modalProblem"></p>
+          </div>
+          <div>
+            <span class="mono-label">MAIN FEATURES</span>
+            <ul class="case-modal__features" id="modalFeatures"></ul>
+          </div>
+          <div>
+            <span class="mono-label">MY CONTRIBUTION</span>
+            <p id="modalContribution"></p>
+          </div>
+        </div>
+
+        <div class="case-modal__stack-block">
+          <span class="mono-label">TECHNOLOGIES USED</span>
+          <div class="case-modal__stack" id="modalStack"></div>
+        </div>
+        <div class="case-modal__links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Transition Pulse & GSAP + ScrollTrigger (with progressive native fallback) -->
+  <div class="section-transition" id="sectionTransition" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>

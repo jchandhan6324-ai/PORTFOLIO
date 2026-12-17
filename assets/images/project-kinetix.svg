@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="kBg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#090909"/>
+    </linearGradient>
+    <linearGradient id="kCurve" x1="160" y1="450" x2="800" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0442B"/>
+      <stop offset="55%" stop-color="#FF785A"/>
+      <stop offset="100%" stop-color="#F4F2ED"/>
+    </linearGradient>
+    <linearGradient id="kArea" x1="480" y1="220" x2="480" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0442B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E0442B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#kBg)"/>
+
+  <!-- Subtle radial backdrop -->
+  <circle cx="680" cy="220" r="280" fill="#E0442B" fill-opacity="0.08"/>
+
+  <!-- Floating Spatial UI Frame -->
+  <rect x="110" y="96" width="740" height="528" rx="14" fill="#181818" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="110" y1="160" x2="850" y2="160" stroke="#FFFFFF" stroke-opacity="0.09"/>
+
+  <!-- Window dots -->
+  <circle cx="152" cy="128" r="5.5" fill="#E0442B"/>
+  <circle cx="174" cy="128" r="5.5" fill="#FFFFFF" fill-opacity="0.25"/>
+  <circle cx="196" cy="128" r="5.5" fill="#FFFFFF" fill-opacity="0.25"/>
+
+  <!-- Metric Blocks -->
+  <rect x="150" y="196" width="190" height="86" rx="8" fill="#212120" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="172" y="218" width="76" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.24"/>
+  <rect x="172" y="242" width="124" height="18" rx="4" fill="#F4F2ED"/>
+
+  <rect x="364" y="196" width="190" height="86" rx="8" fill="#212120" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="386" y="218" width="64" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.24"/>
+  <rect x="386" y="242" width="110" height="18" rx="4" fill="#E0442B"/>
+
+  <rect x="578" y="196" width="232" height="86" rx="8" fill="#212120" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="600" y="218" width="90" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.24"/>
+  <rect x="600" y="242" width="145" height="18" rx="4" fill="#F4F2ED" fill-opacity="0.75"/>
+
+  <!-- Chart Grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="150" y1="350" x2="810" y2="350"/>
+    <line x1="150" y1="420" x2="810" y2="420"/>
+    <line x1="150" y1="490" x2="810" y2="490"/>
+    <line x1="150" y1="560" x2="810" y2="560"/>
+  </g>
+
+  <!-- Area + Curve -->
+  <path d="M150 515 C240 495, 290 385, 380 410 C470 435, 530 305, 625 320 C705 332, 745 255, 810 235 L810 560 L150 560 Z" fill="url(#kArea)"/>
+  <path d="M150 515 C240 495, 290 385, 380 410 C470 435, 530 305, 625 320 C705 332, 745 255, 810 235" stroke="url(#kCurve)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Active Data Node -->
+  <circle cx="625" cy="320" r="14" fill="#E0442B" fill-opacity="0.25"/>
+  <circle cx="625" cy="320" r="6" fill="#E0442B" stroke="#F4F2ED" stroke-width="2"/>
+</svg>

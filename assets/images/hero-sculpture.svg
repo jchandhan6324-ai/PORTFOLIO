@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAE6DD"/>
+      <stop offset="100%" stop-color="#DDD7CA"/>
+    </linearGradient>
+    <linearGradient id="monolithGrad" x1="180" y1="140" x2="620" y2="860" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22211F"/>
+      <stop offset="60%" stop-color="#111110"/>
+      <stop offset="100%" stop-color="#070707"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="250" y1="220" x2="620" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#F4F2ED" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="120" y1="300" x2="680" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0442B" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#E0442B" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF784E" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E0442B" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#E0442B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#E0442B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bgGrad)"/>
+
+  <!-- Architectural fine grid -->
+  <g stroke="#0E0E0E" stroke-opacity="0.08" stroke-width="1">
+    <line x1="160" y1="0" x2="160" y2="1000"/>
+    <line x1="400" y1="0" x2="400" y2="1000"/>
+    <line x1="640" y1="0" x2="640" y2="1000"/>
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="0" y1="750" x2="800" y2="750"/>
+  </g>
+
+  <!-- Soft shadow cast on ground -->
+  <ellipse cx="430" cy="865" rx="220" ry="38" fill="#0E0E0E" fill-opacity="0.16"/>
+
+  <!-- Primary Brutalist Monolith Column -->
+  <path d="M235 165 L510 120 L565 820 L235 855 Z" fill="url(#monolithGrad)"/>
+  <path d="M510 120 L575 160 L615 805 L565 820 Z" fill="#2A2926"/>
+
+  <!-- Vermilion Glow & Diagonal Light Cut -->
+  <circle cx="480" cy="430" r="240" fill="url(#orbGlow)"/>
+  <polygon points="80,380 730,520 730,562 80,415" fill="url(#beamGrad)"/>
+
+  <!-- Frosted Architectural Glass Plane -->
+  <rect x="295" y="250" width="290" height="430" rx="4" fill="url(#glassGrad)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Sculptural Sphere -->
+  <circle cx="400" cy="490" r="112" fill="#181817"/>
+  <path d="M320 420 A112 112 0 0 1 495 435" stroke="#E0442B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="362" cy="442" r="36" fill="#FFFFFF" fill-opacity="0.12"/>
+
+  <!-- Technical Registration Crosshairs -->
+  <g stroke="#0E0E0E" stroke-opacity="0.45" stroke-width="1.2">
+    <path d="M54 54 H84 M69 39 V69"/>
+    <path d="M716 930 H746 M731 915 V945"/>
+    <circle cx="640" cy="250" r="16" stroke-dasharray="3 3"/>
+  </g>
+</svg>

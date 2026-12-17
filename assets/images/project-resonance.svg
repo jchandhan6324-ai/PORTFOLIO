@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="rBg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#1B1918"/>
+    </linearGradient>
+    <linearGradient id="rWave1" x1="80" y1="360" x2="880" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0442B" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#E0442B" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F4F2ED" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="rWave2" x1="120" y1="260" x2="860" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F2ED" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#F4F2ED" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#E0442B" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#rBg)"/>
+
+  <!-- Concentric Acoustic Rings -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06">
+    <circle cx="480" cy="360" r="120"/>
+    <circle cx="480" cy="360" r="210"/>
+    <circle cx="480" cy="360" r="300"/>
+    <circle cx="480" cy="360" r="390"/>
+  </g>
+
+  <!-- Flowing Kinetic Sound Ribbons -->
+  <path d="M60 410 C210 210, 340 530, 480 355 C620 180, 740 490, 900 290" stroke="url(#rWave1)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M60 355 C230 480, 350 180, 495 365 C640 545, 760 220, 900 395" stroke="url(#rWave2)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 382 C220 300, 350 430, 480 360 C610 290, 750 415, 900 345" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- Frequency Spectrum Bars -->
+  <g fill="#F4F2ED" fill-opacity="0.72">
+    <rect x="288" y="545" width="4" height="24" rx="2"/>
+    <rect x="304" y="532" width="4" height="37" rx="2"/>
+    <rect x="320" y="518" width="4" height="51" rx="2"/>
+    <rect x="336" y="538" width="4" height="31" rx="2"/>
+    <rect x="352" y="505" width="4" height="64" rx="2" fill="#E0442B"/>
+    <rect x="368" y="524" width="4" height="45" rx="2"/>
+    <rect x="384" y="540" width="4" height="29" rx="2"/>
+    <rect x="400" y="512" width="4" height="57" rx="2"/>
+    <rect x="416" y="530" width="4" height="39" rx="2"/>
+    <rect x="432" y="546" width="4" height="23" rx="2"/>
+  </g>
+</svg>
