@@ -1,44 +1,51 @@
-const CONTACT_SPREADSHEET_ID = 'REPLACE_WITH_SPREADSHEET_ID';
 const CONTACT_EMAIL_TO = 'jchandhan6324@gmail.com';
 
 function doPost(e) {
   try {
-    const parameters = e && e.parameter ? e.parameter : {};
+    let parameters = e && e.parameter ? e.parameter : {};
+    if (Object.keys(parameters).length === 0 && e && e.postData && e.postData.contents) {
+      parameters = JSON.parse(e.postData.contents);
+    }
+
     const name = String(parameters.name || '').trim();
     const email = String(parameters.email || '').trim();
-    const role = String(parameters.Role || '').trim();
-    const message = String(parameters.Message || '').trim();
+    const role = String(parameters.role || parameters.Role || '').trim();
+    const message = String(parameters.message || parameters.Message || '').trim();
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         !role || message.length < 6) {
-      return jsonResponse({ ok: false, message: 'Invalid contact form details.' });
+      throw new Error('Please provide a name, valid email, role, and message of at least 6 characters.');
     }
 
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
-      const spreadsheet = SpreadsheetApp.openById(CONTACT_SPREADSHEET_ID);
-      const sheet = spreadsheet.getActiveSheet();
-
-      if (sheet.getLastRow() === 0) {
-        sheet.appendRow(['Timestamp', 'Name', 'Email', 'Role', 'Message']);
-      }
-      sheet.appendRow([new Date(), name, email, role, message]);
-    } finally {
-      lock.releaseLock();
+    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    if (!spreadsheet) {
+      throw new Error('No active spreadsheet is available to receive the submission.');
     }
+    const sheet = spreadsheet.getActiveSheet();
+    sheet.appendRow([new Date(), name, email, role, message]);
 
+    const body = [
+      'Name: ' + name,
+      'Email: ' + email,
+      'Role: ' + role,
+      '',
+      'Message:',
+      message
+    ].join('\n');
     MailApp.sendEmail({
       to: CONTACT_EMAIL_TO,
       replyTo: email,
-      subject: `[Portfolio Inquiry — ${role}] from ${name}`,
-      body: `Name: ${name}\nEmail: ${email}\nRole: ${role}\n\nMessage:\n${message}`
+      subject: 'New Portfolio Submission from ' + name,
+      body: body
     });
 
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error('Contact submission failed:', error);
-    return jsonResponse({ ok: false, message: 'Unable to process the submission.' });
+    return jsonResponse({
+      ok: false,
+      message: error && error.message ? error.message : 'Unable to process the submission.'
+    });
   }
 }
 

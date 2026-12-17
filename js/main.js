@@ -845,6 +845,8 @@
   window.setInterval(updateISTClock, 30000);
 
   /* ==================== 10. HONEST EMAIL DRAFT DISPATCH & VALIDATION ==================== */
+  const GOOGLE_APPS_SCRIPT_URL =
+    'https://script.google.com/macros/s/AKfycbyPKURTCGKJmpsVpP-qL-Z5fssgNGa5gt1f5PwgxkTCMUrvPTGfqLH-QAfqQNwUp3cM/exec';
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   const copyDraftBtn = document.getElementById('copyDraftBtn');
@@ -861,8 +863,8 @@
       const submittedFields = new FormData(contactForm);
       const name = String(submittedFields.get('name') || '').trim();
       const email = String(submittedFields.get('email') || '').trim();
-      const role = String(submittedFields.get('Role') || '').trim();
-      const message = String(submittedFields.get('Message') || '').trim();
+      const role = String(submittedFields.get('role') || '').trim();
+      const message = String(submittedFields.get('message') || '').trim();
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       formFeedback.className = 'form-feedback';
@@ -887,21 +889,13 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        const response = await fetch(contactForm.action, {
+        await fetch(GOOGLE_APPS_SCRIPT_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, Role: role, Message: message })
+          mode: 'no-cors',
+          body: new URLSearchParams({ name, email, role, message })
         });
 
-        const result = await response.json();
-        if (!response.ok || !result || result.ok !== true) {
-          formFeedback.textContent =
-            result && result.message ? result.message : 'The contact service could not process your message.';
-          formFeedback.classList.add('is-error');
-          return;
-        }
-
-        formFeedback.textContent = result.message || 'Your message was logged and emailed successfully.';
+        formFeedback.textContent = 'Your submission has been sent. Thank you for reaching out.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
