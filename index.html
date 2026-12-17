@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
@@ -43,7 +43,7 @@
     <div class="header-inner container">
       <a href="#home" class="brand" aria-label="Chandan J Home">
         <span class="brand__badge" aria-hidden="true">CJ</span>
-        <span class="brand__text">CHANDAN<span class="brand__accent">.J</span></span>
+        <span class="brand__text">CHANDAN<span class="brand__accent">. J</span></span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
@@ -171,15 +171,18 @@
       </div>
 
       <div class="container hero__container">
+        <div class="hero__topline">
+          <p class="hero__eyebrow mono-label hero-anim">
+            <span class="hero__eyebrow-mark" aria-hidden="true"></span>
+            <span>MCA CYBERSECURITY &bull; BENGALURU, INDIA</span>
+          </p>
+          <span class="hero__location mono-label">BASED IN BENGALURU &bull; INDIA</span>
+        </div>
+
         <div class="hero__grid">
           <div class="hero__content">
-            <p class="hero__eyebrow mono-label hero-anim">
-              <span class="hero__eyebrow-mark" aria-hidden="true"></span>
-              <span>MCA CYBERSECURITY &bull; BENGALURU, INDIA</span>
-            </p>
-
             <h1 class="hero__title" id="heroTitle">
-              <span class="hero__title-line">Chandan <span class="hero__highlight">J.</span></span>
+              <span class="hero__title-line">CHANDAN. <span class="hero__highlight">J</span></span>
             </h1>
 
             <p class="hero__role hero-anim">
@@ -197,11 +200,12 @@
 
             <div class="hero__cta-group hero-anim">
               <a href="#projects" class="btn-primary magnetic" data-cursor="Projects">
-                <span>Explore My Projects</span>
-                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                <span>Explore my work</span>
+                <span class="btn-arrow" aria-hidden="true">&darr;</span>
               </a>
-              <a href="#about" class="btn-ghost">
-                <span>About Me</span>
+              <a href="#contact" class="btn-ghost">
+                <span>Start a conversation</span>
+                <span aria-hidden="true">&#8599;</span>
               </a>
             </div>
           </div>
