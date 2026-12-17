@@ -14,12 +14,14 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let motionEnabled = !prefersReducedMotion;
   let lenis = null;
+  let updatePortraitDispersion = () => {};
   const motionToggle = document.getElementById('motionToggle');
 
   if (!motionEnabled) root.classList.add('motion-off');
   if (motionToggle) {
     motionToggle.setAttribute('aria-pressed', String(motionEnabled));
     motionToggle.textContent = `Motion: ${motionEnabled ? 'On' : 'Off'}`;
+    updatePortraitDispersion();
     motionToggle.addEventListener('click', () => {
       motionEnabled = !motionEnabled;
       root.classList.toggle('motion-off', !motionEnabled);
@@ -73,10 +75,184 @@
     if (progressBar) {
       progressBar.style.width = `${progress}%`;
     }
+    updatePortraitDispersion();
   };
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
+
+  /* ==================== 1A. HERO PORTRAIT DISPERSION ==================== */
+  const hero = document.getElementById('home');
+  const portrait = document.querySelector('.hero-editorial__portrait');
+  const portraitImage = document.querySelector('.hero-editorial__portrait-image');
+  const particleCanvas = document.querySelector('.hero-editorial__particle-canvas');
+  const portraitGrain = document.querySelector('.hero-editorial__portrait-grain');
+
+  if (hero && portrait && portraitImage && particleCanvas) {
+    const particleContext = particleCanvas.getContext('2d');
+
+    if (particleContext) {
+      const sampleCanvas = document.createElement('canvas');
+      const sampleContext = sampleCanvas.getContext('2d', { willReadFrequently: true });
+
+      if (sampleContext) {
+        let particles = [];
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+        let pixelRatio = 1;
+        let progress = 0;
+        let targetProgress = 0;
+        let frameId = 0;
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+        const rebuildParticles = () => {
+          const bounds = portrait.getBoundingClientRect();
+          if (!bounds.width || !bounds.height || !portraitImage.naturalWidth) return;
+
+          canvasWidth = bounds.width;
+          canvasHeight = bounds.height;
+          pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+          particleCanvas.width = Math.round(canvasWidth * pixelRatio);
+          particleCanvas.height = Math.round(canvasHeight * pixelRatio);
+          particleContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+          const maxParticleCount = 6000;
+          const cellSize = Math.max(
+            7,
+            Math.sqrt((canvasWidth * canvasHeight) / maxParticleCount)
+          );
+          const columns = Math.ceil(canvasWidth / cellSize);
+          const rows = Math.ceil(canvasHeight / cellSize);
+          sampleCanvas.width = columns;
+          sampleCanvas.height = rows;
+
+          const scale = Math.max(
+            columns / portraitImage.naturalWidth,
+            rows / portraitImage.naturalHeight
+          );
+          const imageWidth = portraitImage.naturalWidth * scale;
+          const imageHeight = portraitImage.naturalHeight * scale;
+          sampleContext.clearRect(0, 0, columns, rows);
+          sampleContext.drawImage(
+            portraitImage,
+            (columns - imageWidth) * 0.57,
+            (rows - imageHeight) * 0.38,
+            imageWidth,
+            imageHeight
+          );
+
+          const pixels = sampleContext.getImageData(0, 0, columns, rows).data;
+          const cellWidth = canvasWidth / columns;
+          const cellHeight = canvasHeight / rows;
+          particles = [];
+
+          for (let row = 0; row < rows; row += 1) {
+            for (let column = 0; column < columns; column += 1) {
+              const pixelIndex = (row * columns + column) * 4;
+              const alpha = pixels[pixelIndex + 3] / 255;
+              if (alpha < 0.12) continue;
+
+              const x = (column + 0.5) * cellWidth;
+              const y = (row + 0.5) * cellHeight;
+              const direction = x < canvasWidth / 2 ? -1 : 1;
+              particles.push({
+                x,
+                y,
+                size: Math.min(cellWidth, cellHeight) * (0.55 + Math.random() * 0.35),
+                alpha,
+                color: `rgb(${pixels[pixelIndex]}, ${pixels[pixelIndex + 1]}, ${pixels[pixelIndex + 2]})`,
+                scatterX: direction * (24 + Math.random() * canvasWidth * 0.24)
+                  + (Math.random() - 0.5) * 28,
+                scatterY: -(canvasHeight * (0.14 + Math.random() * 0.22)
+                  + Math.random() * 45)
+              });
+            }
+          }
+        };
+
+        const drawParticles = () => {
+          const easedProgress = progress * progress * (3 - 2 * progress);
+          particleContext.clearRect(0, 0, canvasWidth, canvasHeight);
+
+          particles.forEach((particle) => {
+            particleContext.globalAlpha = particle.alpha * (1 - progress);
+            particleContext.fillStyle = particle.color;
+            particleContext.fillRect(
+              particle.x + particle.scatterX * easedProgress,
+              particle.y + particle.scatterY * easedProgress,
+              particle.size,
+              particle.size
+            );
+          });
+          particleContext.globalAlpha = 1;
+
+          const portraitOpacity = String(1 - progress);
+          portraitImage.style.opacity = portraitOpacity;
+          portrait.style.setProperty('--portrait-effects-opacity', portraitOpacity);
+          if (portraitGrain) portraitGrain.style.opacity = String(0.48 * (1 - progress));
+          particleCanvas.style.opacity = String(Math.min(1, progress * 1.8));
+        };
+
+        const animateDispersion = () => {
+          frameId = 0;
+          const difference = targetProgress - progress;
+          progress = Math.abs(difference) < 0.001
+            ? targetProgress
+            : progress + difference * 0.16;
+          drawParticles();
+
+          if (progress !== targetProgress) {
+            frameId = window.requestAnimationFrame(animateDispersion);
+          }
+        };
+
+        updatePortraitDispersion = () => {
+          if (!motionEnabled) {
+            targetProgress = 0;
+            progress = 0;
+            if (frameId) {
+              window.cancelAnimationFrame(frameId);
+              frameId = 0;
+            }
+            portraitImage.style.opacity = '1';
+            portrait.style.setProperty('--portrait-effects-opacity', '1');
+            if (portraitGrain) portraitGrain.style.opacity = '0.48';
+            particleCanvas.style.opacity = '0';
+            particleContext.clearRect(0, 0, canvasWidth, canvasHeight);
+            return;
+          }
+
+          const bounds = hero.getBoundingClientRect();
+          const range = Math.max(window.innerHeight * 0.9, 1);
+          targetProgress = clamp((window.innerHeight - bounds.bottom) / range, 0, 1);
+
+          if (!frameId && progress !== targetProgress) {
+            frameId = window.requestAnimationFrame(animateDispersion);
+          }
+        };
+
+        const handleResize = () => {
+          rebuildParticles();
+          drawParticles();
+          updatePortraitDispersion();
+        };
+
+        const handleImageLoad = () => {
+          rebuildParticles();
+          drawParticles();
+          updatePortraitDispersion();
+        };
+
+        window.addEventListener('resize', handleResize, { passive: true });
+        if (portraitImage.complete && portraitImage.naturalWidth) {
+          handleImageLoad();
+        } else {
+          portraitImage.addEventListener('load', handleImageLoad, { once: true });
+        }
+      }
+    }
+  }
 
   /* ==================== 2. NAVIGATION OVERLAY & SIDE DOCK ==================== */
   const dockMenuBtn = document.getElementById('dockMenuBtn');

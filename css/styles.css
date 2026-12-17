@@ -3357,6 +3357,8 @@ html.lenis.lenis-smooth {
   transform: translateX(-50%);
   isolation: isolate;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 68% 96% at 50% 44%, #000 42%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.66) 64%, transparent 70%);
+  mask-image: radial-gradient(ellipse 68% 96% at 50% 44%, #000 42%, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0.66) 64%, transparent 70%);
 }
 
 .hero-editorial__portrait::before {
@@ -3369,17 +3371,19 @@ html.lenis.lenis-smooth {
     radial-gradient(ellipse at 48% 49%, var(--glow-blue), transparent 70%);
   content: '';
   filter: blur(35px);
+  opacity: var(--portrait-effects-opacity, 1);
 }
 
 .hero-editorial__portrait::after {
   position: absolute;
-  z-index: 2;
-  inset: 4% 12% 0 12%;
+  z-index: 3;
+  inset: 4% 0 0;
   background:
     radial-gradient(ellipse at 82% 32%, rgba(211, 171, 106, 0.16), transparent 29%),
     linear-gradient(180deg, transparent 56%, rgba(5, 5, 5, 0.58) 100%);
   content: '';
   mix-blend-mode: screen;
+  opacity: var(--portrait-effects-opacity, 1);
   pointer-events: none;
 }
 
@@ -3393,13 +3397,23 @@ html.lenis.lenis-smooth {
   object-position: 57% 38%;
   filter: grayscale(0.94) contrast(1.06) brightness(0.94)
     drop-shadow(10px 0 26px rgba(205, 166, 107, 0.2));
-  -webkit-mask-image: radial-gradient(ellipse 52% 90% at 50% 44%, #000 40%, rgba(0, 0, 0, 0.82) 52%, transparent 78%);
-  mask-image: radial-gradient(ellipse 52% 90% at 50% 44%, #000 40%, rgba(0, 0, 0, 0.82) 52%, transparent 78%);
+}
+
+.hero-editorial__particle-canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  filter: grayscale(0.94) contrast(1.06) brightness(0.94)
+    drop-shadow(10px 0 26px rgba(205, 166, 107, 0.2));
+  pointer-events: none;
 }
 
 .hero-editorial__portrait-grain {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
   background-size: 180px 180px;
@@ -3450,7 +3464,7 @@ html.lenis.lenis-smooth {
   width: max-content;
   max-width: 80%;
   transform: translateX(-50%);
-  color: var(--ink-secondary);
+  color: #c69b5b;
   font-size: 0.57rem;
   letter-spacing: 0.2em;
   text-align: center;
@@ -3506,14 +3520,14 @@ html.lenis.lenis-smooth {
 
 .hero-editorial__role {
   margin: 0;
-  color: var(--ink-secondary);
+  color: #c69b5b;
   font-size: 0.62rem;
   letter-spacing: 0.11em;
 }
 
 .hero-editorial__role span {
   padding-inline: 0.35rem;
-  color: var(--ink-muted);
+  color: #c69b5b;
 }
 
 .hero-editorial__intro {
@@ -3849,14 +3863,22 @@ html.js-ready:not(.gsap-active) .hero-editorial__portrait {
   transform: translateX(-50%) !important;
 }
 
+.motion-off .hero-editorial__particle-canvas {
+  opacity: 0 !important;
+}
+
+.motion-off .hero-editorial__portrait-image {
+  opacity: 1 !important;
+}
+
 @keyframes editorialTextIn {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes editorialPortraitIn {
-  from { opacity: 0; clip-path: inset(100% 0 0); transform: translateX(-50%) scale(1.03); }
-  to { opacity: 1; clip-path: inset(0); transform: translateX(-50%) scale(1); }
+  from { opacity: 0; transform: translateX(-50%) scale(1.03); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
 }
 
 @media (max-width: 900px) {
@@ -4051,6 +4073,12 @@ html.js-ready:not(.gsap-active) .hero-editorial__portrait {
   .about-editorial__footer {
     flex-wrap: wrap;
     align-items: center;
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 800px) {
+  .hero-editorial__name {
+    font-size: clamp(5rem, 10.6vw, 9.5rem);
   }
 }
 
