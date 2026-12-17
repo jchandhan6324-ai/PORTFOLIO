@@ -36,10 +36,6 @@ Project repository and live demo links are not included until they are available
 
 ## Contact form deployment
 
-The form submits to the Vercel serverless endpoint at `/api/contact`. Deploy this repository to Vercel and set the `GAS_WEB_APP_URL` environment variable to the deployed Google Apps Script `/exec` URL. The API route forwards the form submission and returns a readable JSON result to the page.
+The form posts directly to the Google Apps Script URL configured in `js/main.js`. Keep that URL in sync with the form's `action` in `index.html`. The browser uses a URL-encoded `no-cors` request to avoid a preflight; this means the browser cannot read the Apps Script JSON response or confirm server-side delivery.
 
-To configure the Apps Script backend, copy `apps-script/Code.gs` into your Apps Script project, replace `CONTACT_SPREADSHEET_ID`, and deploy it as a web app that executes as you and is accessible to the intended users. Authorize access to Sheets and MailApp. Then set `GAS_WEB_APP_URL` in Vercel and redeploy.
-
-Apps Script `ContentService` cannot add custom CORS response headers. The Vercel API route handles CORS (including `OPTIONS`) and makes the server-to-server request to Apps Script, so the browser can read the JSON response.
-
-Use `vercel dev` rather than Live Server to test the form locally; Live Server does not run Vercel API routes.
+To configure the Apps Script backend, copy `apps-script/Code.gs` into your Apps Script project, replace `CONTACT_SPREADSHEET_ID`, and deploy it as a web app that executes as you and is accessible to the intended users. Authorize access to Sheets and MailApp.

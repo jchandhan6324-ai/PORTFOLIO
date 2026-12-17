@@ -845,6 +845,8 @@
   window.setInterval(updateISTClock, 30000);
 
   /* ==================== 10. HONEST EMAIL DRAFT DISPATCH & VALIDATION ==================== */
+  const GOOGLE_APPS_SCRIPT_URL =
+    'https://script.google.com/macros/s/AKfycbyPKURTCGKJmpsVpP-qL-Z5fssgNGa5gt1f5PwgxkTCMUrvPTGfqLH-QAfqQNwUp3cM/exec';
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   const copyDraftBtn = document.getElementById('copyDraftBtn');
@@ -887,27 +889,14 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        const response = await fetch(contactForm.action, {
+        await fetch(GOOGLE_APPS_SCRIPT_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, Role: role, Message: message })
+          mode: 'no-cors',
+          body: new URLSearchParams({ name, email, Role: role, Message: message })
         });
 
-        let result;
-        try {
-          result = await response.json();
-        } catch {
-          throw new Error('The contact service returned an invalid response.');
-        }
-
-        if (!response.ok || !result || result.ok !== true) {
-          formFeedback.textContent =
-            result && result.message ? result.message : 'The contact service could not process your message.';
-          formFeedback.classList.add('is-error');
-          return;
-        }
-
-        formFeedback.textContent = result.message || 'Your message was sent successfully.';
+        formFeedback.textContent =
+          'Your request was sent to the contact service. Delivery cannot be confirmed by this page.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
