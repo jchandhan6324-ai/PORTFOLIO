@@ -896,8 +896,14 @@
         const result = await response.json();
         if (!response.ok || !result || result.ok !== true ||
             result.logged !== true || result.emailSent !== true) {
-          formFeedback.textContent =
-            result && result.message ? result.message : 'Your submission could not be completed.';
+          if (result && result.emailSent === false) {
+            formFeedback.textContent = result.logged === true
+              ? 'Your message was saved, but the email notification could not be sent. Please contact me directly using the email listed on this page.'
+              : 'Your message could not be sent. Please contact me directly using the email listed on this page.';
+          } else {
+            formFeedback.textContent =
+              result && result.message ? result.message : 'Your submission could not be completed.';
+          }
           formFeedback.classList.add('is-error');
           return;
         }
