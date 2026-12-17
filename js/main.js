@@ -851,8 +851,8 @@
   let lastPreparedEmailText = '';
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    const handleContactSubmit = async (event) => {
+      event.preventDefault();
       const name = contactForm.name.value.trim();
       const email = contactForm.email.value.trim();
       const message = contactForm.message.value.trim();
@@ -872,18 +872,34 @@
       const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${scope}\n\nMessage:\n${message}`;
       lastPreparedEmailText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
 
-      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-
-      formFeedback.textContent =
-        'Email draft prepared for your mail app (nothing was sent automatically). If your mail app did not open, click "Copy Formatted Message" or email jchandhan6324@gmail.com directly.';
-      formFeedback.classList.add('is-success');
-
       if (copyDraftBtn) {
         copyDraftBtn.hidden = false;
       }
-      contactForm.reset();
-    });
+
+      formFeedback.textContent = 'Sending your message...';
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new URLSearchParams({ name, email, scope, message })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Contact form request failed with status ${response.status}.`);
+        }
+
+        formFeedback.textContent = 'Your message was sent successfully.';
+        formFeedback.classList.add('is-success');
+        contactForm.reset();
+      } catch (error) {
+        console.error('Unable to submit the contact form:', error);
+        formFeedback.textContent =
+          'Unable to send your message right now. Please try again or use the copy button to send it by email.';
+        formFeedback.classList.add('is-error');
+      }
+    };
+
+    contactForm.addEventListener('submit', handleContactSubmit);
   }
 
   if (copyDraftBtn) {
