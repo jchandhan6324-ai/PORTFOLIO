@@ -848,28 +848,34 @@
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   const copyDraftBtn = document.getElementById('copyDraftBtn');
+  const submitButton = contactForm && contactForm.querySelector('button[type="submit"]');
+  const submitLabel = submitButton && submitButton.querySelector('span:first-child');
+  const originalSubmitLabel = submitLabel ? submitLabel.textContent : '';
   let lastPreparedEmailText = '';
 
   if (contactForm && formFeedback) {
     const handleContactSubmit = async (event) => {
       event.preventDefault();
-      const name = contactForm.name.value.trim();
-      const email = contactForm.email.value.trim();
-      const message = contactForm.message.value.trim();
+      if (submitButton && submitButton.disabled) return;
+
+      const submittedFields = new FormData(contactForm);
+      const name = String(submittedFields.get('name') || '').trim();
+      const email = String(submittedFields.get('email') || '').trim();
+      const role = String(submittedFields.get('Role') || '').trim();
+      const message = String(submittedFields.get('Message') || '').trim();
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       formFeedback.className = 'form-feedback';
 
-      if (!name || !emailValid || message.length < 6) {
-        formFeedback.textContent = 'Please enter your name, a valid email address, and a message (6+ characters).';
+      if (!name || !emailValid || !role || message.length < 6) {
+        formFeedback.textContent = 'Please enter your name, a valid email address, select a role, and write a message (6+ characters).';
         formFeedback.classList.add('is-error');
         return;
       }
 
-      const scope = contactForm.scope.value;
       const recipient = 'jchandhan6324@gmail.com';
-      const subject = `[Portfolio Inquiry — ${scope}] from ${name}`;
-      const body = `Name: ${name}\nReply-To: ${email}\nTopic: ${scope}\n\nMessage:\n${message}`;
+      const subject = `[Portfolio Inquiry — ${role}] from ${name}`;
+      const body = `Name: ${name}\nReply-To: ${email}\nRole: ${role}\n\nMessage:\n${message}`;
       lastPreparedEmailText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
 
       if (copyDraftBtn) {
@@ -877,25 +883,28 @@
       }
 
       formFeedback.textContent = 'Sending your message...';
+      if (submitButton) submitButton.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        const response = await fetch(contactForm.action, {
+        await fetch(contactForm.action, {
           method: 'POST',
-          body: new URLSearchParams({ name, email, scope, message })
+          mode: 'no-cors',
+          body: new URLSearchParams({ name, email, Role: role, Message: message })
         });
 
-        if (!response.ok) {
-          throw new Error(`Contact form request failed with status ${response.status}.`);
-        }
-
-        formFeedback.textContent = 'Your message was sent successfully.';
+        formFeedback.textContent =
+          'Your request was sent. This page cannot verify whether it was logged or emailed.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
       } catch (error) {
         console.error('Unable to submit the contact form:', error);
         formFeedback.textContent =
-          'Unable to send your message right now. Please try again or use the copy button to send it by email.';
+          'Unable to reach the contact service. Please try again or use the copy button to send it by email.';
         formFeedback.classList.add('is-error');
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+        if (submitLabel) submitLabel.textContent = originalSubmitLabel;
       }
     };
 
