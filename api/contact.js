@@ -1,5 +1,5 @@
 const GOOGLE_APPS_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbxsrp7hETats4QwmYCyW7QvYaq9OjD1bv8GP1ka4qNd2hmDo-12xxj3sKmLXm4Ka7dC/exec';
+  'https://script.google.com/macros/s/AKfycbwn_EqlWHzP8YR9HeMQpSac7rDozRlcY5pZmKyPmNMrMNoOF3gXMERPZjqMWFZ1mlB-/exec';
 const ALLOWED_METHODS = 'POST, GET, OPTIONS';
 
 function setCorsHeaders(response) {

@@ -879,11 +879,6 @@
       const subject = `[Portfolio Inquiry — ${role}] from ${name}`;
       const body = `Name: ${name}\nReply-To: ${email}\nRole: ${role}\n\nMessage:\n${message}`;
       lastPreparedEmailText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
-      const payload = new FormData();
-      payload.set('name', name);
-      payload.set('email', email);
-      payload.set('role', role);
-      payload.set('message', message);
 
       if (copyDraftBtn) {
         copyDraftBtn.hidden = false;
@@ -894,11 +889,28 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        await fetch(contactForm.action, {
+        const response = await fetch(contactForm.action, {
           method: 'POST',
-          mode: 'no-cors',
-          body: payload
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            role,
+            message
+          })
         });
+
+        const result = await response.json();
+        if (!response.ok || !result || result.ok !== true ||
+            result.logged !== true || result.emailSent !== true) {
+          formFeedback.textContent = result && result.message
+            ? result.message
+            : 'Your message could not be sent. Please try again.';
+          formFeedback.classList.add('is-error');
+          if (submitButton) submitButton.disabled = false;
+          if (submitLabel) submitLabel.textContent = 'Failed — Try Again';
+          return;
+        }
 
         formFeedback.textContent = 'Message sent.';
         formFeedback.classList.add('is-success');
@@ -910,7 +922,7 @@
         }, 3000);
       } catch (error) {
         console.error('Unable to submit the contact form:', error);
-        formFeedback.textContent = 'Unable to send your message. Please try again.';
+        formFeedback.textContent = 'Unable to confirm delivery. Please try again.';
         formFeedback.classList.add('is-error');
         if (submitButton) submitButton.disabled = false;
         if (submitLabel) submitLabel.textContent = 'Failed — Try Again';
