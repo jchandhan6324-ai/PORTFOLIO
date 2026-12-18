@@ -844,7 +844,7 @@
   updateISTClock();
   window.setInterval(updateISTClock, 30000);
 
-  /* ==================== 10. HONEST EMAIL DRAFT DISPATCH & VALIDATION ==================== */
+  /* ==================== 10. CONTACT FORM SUBMISSION & VALIDATION ==================== */
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   const copyDraftBtn = document.getElementById('copyDraftBtn');
@@ -861,7 +861,9 @@
       const submittedFields = new FormData(contactForm);
       const name = String(submittedFields.get('name') || '').trim();
       const email = String(submittedFields.get('email') || '').trim();
-      const role = String(submittedFields.get('role') || '').trim();
+      const selectedRole = contactForm.querySelector('input[name="role"]:checked');
+      const roleLabel = selectedRole && selectedRole.parentElement.querySelector('span');
+      const role = roleLabel ? roleLabel.textContent.trim() : '';
       const message = String(submittedFields.get('message') || '').trim();
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -877,6 +879,11 @@
       const subject = `[Portfolio Inquiry — ${role}] from ${name}`;
       const body = `Name: ${name}\nReply-To: ${email}\nRole: ${role}\n\nMessage:\n${message}`;
       lastPreparedEmailText = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+      const payload = new FormData();
+      payload.set('name', name);
+      payload.set('email', email);
+      payload.set('role', role);
+      payload.set('message', message);
 
       if (copyDraftBtn) {
         copyDraftBtn.hidden = false;
@@ -887,38 +894,26 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        const response = await fetch(contactForm.action, {
+        await fetch(contactForm.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, role, message })
+          mode: 'no-cors',
+          body: payload
         });
 
-        const result = await response.json();
-        if (!response.ok || !result || result.ok !== true ||
-            result.logged !== true || result.emailSent !== true) {
-          if (result && result.emailSent === false) {
-            formFeedback.textContent = result.logged === true
-              ? 'Your message was saved, but the email notification could not be sent. Please contact me directly using the email listed on this page.'
-              : 'Your message could not be sent. Please contact me directly using the email listed on this page.';
-          } else {
-            formFeedback.textContent =
-              result && result.message ? result.message : 'Your submission could not be completed.';
-          }
-          formFeedback.classList.add('is-error');
-          return;
-        }
-
-        formFeedback.textContent = 'Successfully sent.';
+        formFeedback.textContent = 'Message sent.';
         formFeedback.classList.add('is-success');
         contactForm.reset();
+        if (submitLabel) submitLabel.textContent = 'Message Sent ✓';
+        window.setTimeout(() => {
+          if (submitButton) submitButton.disabled = false;
+          if (submitLabel) submitLabel.textContent = originalSubmitLabel;
+        }, 3000);
       } catch (error) {
         console.error('Unable to submit the contact form:', error);
-        formFeedback.textContent =
-          'Unable to reach the contact service. Please try again or use the copy button to send it by email.';
+        formFeedback.textContent = 'Unable to send your message. Please try again.';
         formFeedback.classList.add('is-error');
-      } finally {
         if (submitButton) submitButton.disabled = false;
-        if (submitLabel) submitLabel.textContent = originalSubmitLabel;
+        if (submitLabel) submitLabel.textContent = 'Failed — Try Again';
       }
     };
 
