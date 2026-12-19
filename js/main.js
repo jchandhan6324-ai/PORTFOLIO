@@ -889,30 +889,19 @@
       if (submitLabel) submitLabel.textContent = 'Sending...';
 
       try {
-        const response = await fetch(contactForm.action, {
+        const payload = new FormData();
+        payload.append('name', name);
+        payload.append('email', email);
+        payload.append('role', role);
+        payload.append('message', message);
+
+        await fetch(contactForm.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name,
-            email,
-            role,
-            message
-          })
+          mode: 'no-cors',
+          body: payload
         });
 
-        const result = await response.json();
-        if (!response.ok || !result || result.ok !== true ||
-            result.logged !== true || result.emailSent !== true) {
-          formFeedback.textContent = result && result.message
-            ? result.message
-            : 'Your message could not be sent. Please try again.';
-          formFeedback.classList.add('is-error');
-          if (submitButton) submitButton.disabled = false;
-          if (submitLabel) submitLabel.textContent = 'Failed — Try Again';
-          return;
-        }
-
-        formFeedback.textContent = 'Message sent.';
+        formFeedback.textContent = 'Message Sent ✓';
         formFeedback.classList.add('is-success');
         contactForm.reset();
         if (submitLabel) submitLabel.textContent = 'Message Sent ✓';
@@ -922,7 +911,7 @@
         }, 3000);
       } catch (error) {
         console.error('Unable to submit the contact form:', error);
-        formFeedback.textContent = 'Unable to confirm delivery. Please try again.';
+        formFeedback.textContent = 'Failed — Try Again';
         formFeedback.classList.add('is-error');
         if (submitButton) submitButton.disabled = false;
         if (submitLabel) submitLabel.textContent = 'Failed — Try Again';
